@@ -73,7 +73,7 @@ nixpkgs の `meta.sourceProvenance` が未設定のパッケージは、nixpkgs 
 
 ## Skills（`skills/apm.yml`、2026-11-12。2026-11-20 更新）
 
-APM（Nix の `apm-cli`）で `claude`（`~/.claude/skills/`）・`codex`（`~/.agents/skills/`）・`antigravity`（`~/.gemini/antigravity-cli/skills/`）へ配置する（`home/default.nix` の `~/.gemini/config/skills.json` でも Antigravity のグローバル探索先に `~/.gemini/antigravity-cli/skills` を登録。opencode は当面配置しない）。
+APM（Nix の `apm-cli`）で `claude`（`~/.claude/skills/`）・`codex`（`~/.agents/skills/`）・`antigravity`（`~/.gemini/config/skills/`）へ配置する（`home/default.nix` の `~/.gemini/config/skills.json` でも Antigravity のグローバル探索先に `~/.gemini/config/skills` を登録。opencode は当面配置しない）。
 依存はすべて commit SHA で固定し、`skills/apm.lock.yaml` が配置ファイルの sha256 まで記録する。
 
 - 適用: `tools/skills-apply.sh`（`tools/update.sh` から実行）。`apm install --global --frozen` → 配置漏れの確認 → `apm audit --ci`。
