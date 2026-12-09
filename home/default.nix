@@ -45,7 +45,19 @@
     # The install check (`sbx version` run inside the build) makes macOS lock Sbx.app, and the store
     # write then fails ("clearing flags of path ...: Operation not permitted"). Skipped here;
     # tools/check.sh verifies the bundle's Docker signature instead.
-    (docker-sbx.overrideAttrs { doInstallCheck = false; })
+    (docker-sbx.overrideAttrs (
+      { version, ... }:
+      {
+        doInstallCheck = false;
+      }
+      // lib.optionalAttrs (lib.versionOlder version "0.55.2") {
+        version = "0.55.2";
+        src = fetchurl {
+          url = "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-darwin.tar.gz";
+          hash = "sha256-AqdLLEmW/c5OfhMRCIqVztiFth1wX6ZYxkkViyPgA/Q=";
+        };
+      }
+    ))
     lefthook
     # --- AI agents
     pi-coding-agent
