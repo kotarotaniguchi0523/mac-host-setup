@@ -6,7 +6,7 @@ description: Global Skills / APM packages used on this host (verification-focuse
 # auto-detection (see docs: targets matrix):
 #   claude      -> ~/.claude/skills/<name>/                  (Claude Code)
 #   codex       -> ~/.agents/skills/<name>/                  (Codex)
-#   antigravity -> ~/.gemini/antigravity-cli/skills/<name>/  (Antigravity; also referenced from ~/.gemini/config/skills.json)
+#   antigravity -> ~/.gemini/config/skills/<name>/  (Antigravity; also referenced from ~/.gemini/config/skills.json)
 targets:
   - claude
   - codex
@@ -15,7 +15,7 @@ targets:
 dependencies:
   apm:
     # Browser automation / web fetching
-    - vercel-labs/agent-browser#0a923358ea989d7602f0d06507ad3447c62ffe9b # v0.44.0
+    - vercel-labs/agent-browser/skills/agent-browser#0a923358ea989d7602f0d06507ad3447c62ffe9b # v0.44.0
     # Desktop automation (agent-desktop). Same version as the CLI in mise/mise.toml. The CLI also
     # embeds these (`agent-desktop skills get`); declared here so the agent sees them as Skills.
     - vercel-labs/agent-desktop/skills/agent-desktop#b0b7277bea09b770ef9d1fb45aad667bc432cd57 # v1.3.1
@@ -24,13 +24,17 @@ dependencies:
     # Artifact Share CLI skill (sharing / previewing generated artifacts)
     - artifactshare/artifactshare/packages/cli/skills/artifactshare#98e59779b56ecfb84afbf565b4ebd143d886f3d3 # cli-v0.23.0
     # Japanese proofreading (rewrite AI-generated Japanese into natural Japanese)
-    - nanaism/yomiyasu#fbd4e420fb71a6ba90f475898cf611ccb6a08cb2 # v3.4.0
+    - nanaism/yomiyasu/skills/yomiyasu#fbd4e420fb71a6ba90f475898cf611ccb6a08cb2 # v3.4.0
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
     - nushell/nu_scripts#9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10 # main
     # Explanation / diagram skills (by mizchi). No tags upstream: same APM-managed branch ref.
-    - mizchi/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    - mizchi/explainer/skills/d2-diagram#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    - mizchi/explainer/skills/d2-slides#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    - mizchi/explainer/skills/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    - mizchi/explainer/skills/explainer-book#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    - mizchi/explainer/skills/first-reader#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     # Official Waza skills (Skill evaluation CLI operation / interaction)
     - microsoft/waza/skills/waza#0dffb882834bedd3c798ca9d2917a2bf20b353cf # v0.42.0
     - microsoft/waza/skills/waza-interactive#0dffb882834bedd3c798ca9d2917a2bf20b353cf # v0.42.0

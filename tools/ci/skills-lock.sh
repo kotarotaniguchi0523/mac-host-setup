@@ -26,7 +26,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/new/.apm"
 cp skills/apm.yml "$work/new/.apm/apm.yml"
 apm_in "$work/new" "$apm" lock --global
-apm_in "$work/new" "$apm" install --global
+apm_in "$work/new" "$apm" install --global --no-frozen
 new="$work/new/.apm/apm.lock.yaml"
 
 if [[ "$mode" == --write ]]; then

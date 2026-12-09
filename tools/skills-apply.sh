@@ -1,7 +1,7 @@
 #!/bin/bash
 # skills-apply.sh - deploy the Skills declared in skills/apm.yml (pinned by skills/apm.lock.yaml)
 # to this host: ~/.apm/ <- skills/, then `apm install --global --frozen` (targets in apm.yml:
-# claude -> ~/.claude/skills/, codex -> ~/.agents/skills/, antigravity -> ~/.gemini/antigravity-cli/skills/).
+# claude -> ~/.claude/skills/, codex -> ~/.agents/skills/, antigravity -> ~/.gemini/config/skills/).
 # Called by tools/update.sh; also safe to run on its own.
 #
 # Never runs `apm update` / `apm lock` here: refs and the lock change only through PRs
@@ -39,7 +39,7 @@ if [[ -d skills/local ]]; then
   for d in skills/local/*/; do
     [[ -f "$d/SKILL.md" ]] || continue
     name="$(basename "$d")"
-    for dest in "$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.gemini/antigravity-cli/skills"; do
+    for dest in "$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.gemini/config/skills"; do
       rm -rf "${dest:?}/${name:?}"
       mkdir -p "$dest"
       cp -R "$d" "$dest/$name"

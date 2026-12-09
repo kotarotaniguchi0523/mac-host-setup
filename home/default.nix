@@ -37,7 +37,7 @@
     betterleaks
     rtk
     ghq
-    # --- Skills (APM: skills/apm.yml -> ~/.claude/skills, ~/.agents/skills, ~/.gemini/antigravity-cli/skills
+    # --- Skills (APM: skills/apm.yml -> ~/.claude/skills, ~/.agents/skills, ~/.gemini/config/skills
     #     via tools/skills-apply.sh). Never run `apm self-update` / `apm update`: versions change only through PRs (AUDIT.md).
     apm-cli
     # --- Docker Sandboxes (sbx-setup builds and loads its templates from the host; the sandbox
@@ -63,10 +63,10 @@
   home.sessionVariables.AGY_CLI_DISABLE_AUTO_UPDATE = "true";
 
   # Point Antigravity's global discovery root (~/.gemini/config/) at the skills directory
-  # APM's `antigravity` target deploys to (~/.gemini/antigravity-cli/skills).
+  # APM's `antigravity` target deploys to (~/.gemini/config/skills).
   home.file.".gemini/config/skills.json".text = builtins.toJSON {
     entries = [
-      { path = "~/.gemini/antigravity-cli/skills"; }
+      { path = "~/.gemini/config/skills"; }
     ];
   };
 
