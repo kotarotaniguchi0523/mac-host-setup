@@ -38,7 +38,7 @@ not_self() { grep -v '^tools/pii-check.sh:' || true; }
 if [[ -n "$gh_user" ]]; then
   # Public self-owned tool dependencies and cross-repo gh-aw allowlists are allowed.
   report "found a personal value" \
-    "$(grep -nHIF -- "$gh_user" "${files[@]}" 2>/dev/null | not_self | grep -vE "(github\.com/${gh_user}/sbxray|${gh_user}/(mac-host-setup|win-host-setup|sbx-setup))")"
+    "$(grep -nHIF -- "$gh_user" "${files[@]}" 2>/dev/null | not_self | grep -vE "(github\.com/${gh_user}/sbxray|${gh_user}/(mac-host-setup|win-host-setup|sbx-setup)|^\.github/workflows/ci-healer\.md:[0-9]+:    required-author: ${gh_user}$)")"
 fi
 report "found a macOS home path" \
   "$(grep -nHIE -- '/Users/[A-Za-z0-9._-]+/' "${files[@]}" 2>/dev/null | not_self | grep -vE '/Users/(Shared|runner)/')"
