@@ -56,4 +56,13 @@ if __name__ == "__main__":
     subprocess.run(["gh-aw", "compile", "--no-check-update", *WORKFLOWS], cwd=ROOT, check=True)
     for workflow in WORKFLOWS:
         path = ROOT / ".github/workflows" / (workflow + ".lock.yml")
-        path.write_text(wire_credentials(path.read_text()))
+        compiled = wire_credentials(path.read_text())
+        if workflow == "ci-healer":
+            marker = "            const { main } = require(path.join(actionsDir, 'process_safe_outputs.cjs'));"
+            env = "          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG:"
+            if compiled.count(marker) != 1 or compiled.count(env) != 1:
+                raise ValueError("Expected exactly one safe-output handler")
+            guard = Path(__file__).with_name("repair-target.js").read_text()
+            compiled = compiled.replace(marker, indent(guard, "            ") + marker)
+            compiled = compiled.replace(env, "          REPAIR_APP_SLUG: ${{ steps.safe-outputs-app-token.outputs.app-slug }}\n" + env)
+        path.write_text(compiled)
