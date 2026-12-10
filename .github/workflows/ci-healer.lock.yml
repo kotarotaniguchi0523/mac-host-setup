@@ -1,5 +1,5 @@
-# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"e632a6cc89b544e5f7ff66e152d12d06070c31c5f5f9f2168dafe15dde4e237b","body_hash":"077e68c2c324a2f0c183fffd1a73cc7336749ee6d79c199c8fdd2efcc774950f","compiler_version":"v1.4.8","strict":true,"agent_id":"agy","agent_model":"gemini-4-neon-medium","engine_versions":{"agy":"1.3.6"}}
-# gh-aw-manifest: {"version":1,"secrets":["COPILOT_GITHUB_TOKEN","CROSS_REPO_PAT","GEMINI_API_KEY","GH_AW_CI_TRIGGER_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"77d9990c6365a3aec005be071518ac236abafce5","version":"v1.4.8"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23","digest":"sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23@sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23","digest":"sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23@sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23","digest":"sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23@sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.17","digest":"sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.17@sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f","pinned_image":"ghcr.io/github/gh-aw-node@sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f"},{"image":"ghcr.io/github/github-mcp-server:v2.3.0","digest":"sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6","pinned_image":"ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6"}],"mcp_servers":[{"name":"context7","tools":["query-docs","resolve-library-id"]},{"name":"exa","tools":["web_fetch_exa","web_search_exa"]},{"name":"github","tools":["actions_get","actions_list","get_commit","get_file_contents","get_job_logs","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["add_comment","create_pull_request","noop","report_incomplete","report_missing_data","report_missing_tool"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
+# gh-aw-metadata: {"schema_version":"v4","frontmatter_hash":"4f279dce208520ae6b357cef7160244be168de896d7ce13c24120bea53962a50","body_hash":"077e68c2c324a2f0c183fffd1a73cc7336749ee6d79c199c8fdd2efcc774950f","compiler_version":"v1.4.8","strict":true,"agent_id":"agy","agent_model":"gemini-4-neon-medium","engine_versions":{"agy":"1.3.6"}}
+# gh-aw-manifest: {"version":1,"secrets":["COPILOT_GITHUB_TOKEN","GEMINI_API_KEY","GH_AW_CI_TRIGGER_TOKEN","GH_AW_DEFAULT_OTLP_ENDPOINT","GH_AW_DEFAULT_OTLP_HEADERS","GH_AW_GITHUB_MCP_SERVER_TOKEN","GH_AW_GITHUB_TOKEN","GITHUB_TOKEN","NEON_APP_PRIVATE_KEY"],"actions":[{"repo":"actions/checkout","sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","version":"v7.0.1"},{"repo":"actions/create-github-app-token","sha":"f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc","version":"v3.4.0"},{"repo":"actions/download-artifact","sha":"9000827ccba6bdab643e8b6fd33ac0654aef8333","version":"v8.0.2"},{"repo":"actions/github-script","sha":"3a2844b7e9c422d3c10d287c895573f7108da1b3","version":"v9.0.0"},{"repo":"actions/setup-node","sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","version":"v7.2.0"},{"repo":"actions/upload-artifact","sha":"cf430e030ddbb5b0abf93d22962f4752f3646cd9","version":"v7.0.2"},{"repo":"github/gh-aw-actions/setup","sha":"77d9990c6365a3aec005be071518ac236abafce5","version":"v1.4.8"}],"containers":[{"image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23","digest":"sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709","pinned_image":"ghcr.io/github/gh-aw-firewall/agent:0.29.23@sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709"},{"image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23","digest":"sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347","pinned_image":"ghcr.io/github/gh-aw-firewall/api-proxy:0.29.23@sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347"},{"image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23","digest":"sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2","pinned_image":"ghcr.io/github/gh-aw-firewall/squid:0.29.23@sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2"},{"image":"ghcr.io/github/gh-aw-mcpg:v0.5.17","digest":"sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343","pinned_image":"ghcr.io/github/gh-aw-mcpg:v0.5.17@sha256:729e3f7660f5111f89141e4f1797b3a96020cbcd581978482fb072e78e69a343"},{"image":"ghcr.io/github/gh-aw-node","digest":"sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f","pinned_image":"ghcr.io/github/gh-aw-node@sha256:1ee08ba84b321ff231ca905b73e6e7da8f5fd177bcc6433a56631fce2b5a0f2f"},{"image":"ghcr.io/github/github-mcp-server:v2.3.0","digest":"sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6","pinned_image":"ghcr.io/github/github-mcp-server:v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6"}],"mcp_servers":[{"name":"context7","tools":["query-docs","resolve-library-id"]},{"name":"exa","tools":["web_fetch_exa","web_search_exa"]},{"name":"github","tools":["actions_get","actions_list","get_commit","get_file_contents","get_job_logs","get_latest_release","get_me","get_pull_request","get_pull_request_comments","get_pull_request_diff","get_pull_request_files","get_pull_request_review_comments","get_pull_request_reviews","get_pull_request_status","get_release_by_tag","get_tag","issue_read","list_branches","list_commits","list_issue_types","list_issues","list_pull_requests","list_releases","list_starred_repositories","list_tags","pull_request_read","search_code","search_issues","search_pull_requests","search_repositories"]},{"name":"safeoutputs","tools":["add_comment","create_pull_request","noop","report_incomplete","report_missing_data","report_missing_tool"]}],"threat_detection":{"mode":"enabled"},"admission":false,"agent_metadata":{}}
 # This file was automatically generated by gh-aw (v1.4.8). DO NOT EDIT. To debug this workflow, load the skill at https://github.com/github/gh-aw/blob/main/debug.md
 #
 #    ___                   _   _
@@ -27,7 +27,6 @@
 #
 # Secrets used:
 #   - COPILOT_GITHUB_TOKEN
-#   - CROSS_REPO_PAT
 #   - GEMINI_API_KEY
 #   - GH_AW_CI_TRIGGER_TOKEN
 #   - GH_AW_DEFAULT_OTLP_ENDPOINT
@@ -35,9 +34,11 @@
 #   - GH_AW_GITHUB_MCP_SERVER_TOKEN
 #   - GH_AW_GITHUB_TOKEN
 #   - GITHUB_TOKEN
+#   - NEON_APP_PRIVATE_KEY
 #
 # Custom actions used:
 #   - actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+#   - actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
 #   - actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
 #   - actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
 #   - actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -96,7 +97,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: "gh-aw-${{ github.workflow }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}"
+  group: "gh-aw-${{ github.workflow }}-${{ contains(github.actor, '[bot]') && github.run_id || github.event.issue.number || github.event.pull_request.number || github.run_id }}"
   queue: max
 
 run-name: "CI Auto-Healer Agent (Neon)"
@@ -117,7 +118,7 @@ jobs:
   activation:
     name: activation
     needs: pre_activation
-    if: "needs.pre_activation.outputs.activated == 'true' && ((github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment') && (github.event_name == 'issues' && (startsWith(github.event.issue.body, '/heal-ci ') || startsWith(github.event.issue.body, '/heal-ci\n') || startsWith(github.event.issue.body, '/heal-ci\r') || github.event.issue.body == '/heal-ci') || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request != null || github.event_name == 'pull_request_review_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') || github.event_name == 'pull_request' && (startsWith(github.event.pull_request.body, '/heal-ci ') || startsWith(github.event.pull_request.body, '/heal-ci\n') || startsWith(github.event.pull_request.body, '/heal-ci\r') || github.event.pull_request.body == '/heal-ci') || github.event_name == 'discussion' && (startsWith(github.event.discussion.body, '/heal-ci ') || startsWith(github.event.discussion.body, '/heal-ci\n') || startsWith(github.event.discussion.body, '/heal-ci\r') || github.event.discussion.body == '/heal-ci') || github.event_name == 'discussion_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci')) || !(github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment'))"
+    if: "needs.pre_activation.outputs.activated == 'true' && ((github.repository == 'kotarotaniguchi0523/mac-host-setup' && github.ref == 'refs/heads/main' && github.actor_id == github.repository_owner_id && github.triggering_actor == github.repository_owner) && ((github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment') && (github.event_name == 'issues' && (startsWith(github.event.issue.body, '/heal-ci ') || startsWith(github.event.issue.body, '/heal-ci\n') || startsWith(github.event.issue.body, '/heal-ci\r') || github.event.issue.body == '/heal-ci') || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request != null || github.event_name == 'pull_request_review_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') || github.event_name == 'pull_request' && (startsWith(github.event.pull_request.body, '/heal-ci ') || startsWith(github.event.pull_request.body, '/heal-ci\n') || startsWith(github.event.pull_request.body, '/heal-ci\r') || github.event.pull_request.body == '/heal-ci') || github.event_name == 'discussion' && (startsWith(github.event.discussion.body, '/heal-ci ') || startsWith(github.event.discussion.body, '/heal-ci\n') || startsWith(github.event.discussion.body, '/heal-ci\r') || github.event.discussion.body == '/heal-ci') || github.event_name == 'discussion_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci')) || !(github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment')))"
     runs-on: ubuntu-slim
     # Permissions for the activation job (workflow permissions default to none).
     permissions:
@@ -722,9 +723,9 @@ jobs:
           github.event.pull_request || github.event.issue.pull_request || github.event_name == 'workflow_dispatch'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_PAT }}
+          GH_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -739,6 +740,23 @@ jobs:
           package-manager-cache: false
       - name: Install AWF binary
         run: bash "${RUNNER_TEMP}/gh-aw/actions/install_awf_binary.sh" v0.29.23 --rootless
+      - name: Generate GitHub App token
+        id: github-mcp-app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          skip-token-revoke: false
+          owner: ${{ github.repository_owner }}
+          repositories: |-
+            mac-host-setup
+            win-host-setup
+            sbx-setup
+          github-api-url: ${{ github.api_url }}
+          permission-actions: read
+          permission-contents: read
+          permission-issues: read
+          permission-pull-requests: read
       - name: Determine automatic lockdown mode for GitHub MCP Server
         id: determine-automatic-lockdown
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -1013,7 +1031,7 @@ jobs:
           GH_AW_SAFE_OUTPUTS_CONFIG_PATH: ${{ steps.set-runtime-paths.outputs.GH_AW_SAFE_OUTPUTS_CONFIG_PATH }}
           GH_AW_SAFE_OUTPUTS_TOOLS_PATH: ${{ steps.set-runtime-paths.outputs.GH_AW_SAFE_OUTPUTS_TOOLS_PATH }}
           GH_AW_SINK_VISIBILITY: ${{ steps.determine-automatic-lockdown.outputs.visibility }}
-          GITHUB_MCP_SERVER_TOKEN: ${{ secrets.CROSS_REPO_PAT }}
+          GITHUB_MCP_SERVER_TOKEN: ${{ steps.github-mcp-app-token.outputs.token }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eo pipefail
@@ -1202,7 +1220,7 @@ jobs:
         continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.github-mcp-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1287,7 +1305,7 @@ jobs:
         continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.github-mcp-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1323,12 +1341,12 @@ jobs:
             const { main } = require(path.join(actionsDir, 'redact_secrets.cjs'));
             await main();
         env:
-          GH_AW_SECRET_NAMES: 'CROSS_REPO_PAT,GEMINI_API_KEY,GH_AW_GITHUB_MCP_SERVER_TOKEN,GH_AW_GITHUB_TOKEN,GITHUB_TOKEN'
-          SECRET_CROSS_REPO_PAT: ${{ secrets.CROSS_REPO_PAT }}
+          GH_AW_SECRET_NAMES: 'GEMINI_API_KEY,GH_AW_GITHUB_MCP_SERVER_TOKEN,GH_AW_GITHUB_TOKEN,GITHUB_TOKEN,NEON_APP_PRIVATE_KEY'
           SECRET_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SECRET_GH_AW_GITHUB_MCP_SERVER_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN }}
           SECRET_GH_AW_GITHUB_TOKEN: ${{ secrets.GH_AW_GITHUB_TOKEN }}
           SECRET_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SECRET_NEON_APP_PRIVATE_KEY: ${{ secrets.NEON_APP_PRIVATE_KEY }}
       - name: Validate recovery envelopes before upload
         id: validate_recovery_envelopes
         if: always() && steps.redact_secrets.outcome == 'success'
@@ -1598,6 +1616,24 @@ jobs:
           GH_AW_INFO_AWF_VERSION: "v0.29.23"
           GH_AW_INFO_ENGINE_ID: "agy"
           GH_AW_SETUP_AW_CONTEXT: ${{ inputs.aw_context }}
+      - name: Generate GitHub App token
+        id: safe-outputs-app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          skip-token-revoke: false
+          owner: ${{ github.repository_owner }}
+          repositories: |-
+            mac-host-setup
+            win-host-setup
+            sbx-setup
+          github-api-url: ${{ github.api_url }}
+          permission-actions: read
+          permission-checks: read
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
       - name: Download agent output artifact
         id: download-agent-output
         continue-on-error: true
@@ -1677,7 +1713,7 @@ jobs:
           GH_AW_AMBIENT_CONTEXT: ${{ needs.agent.outputs.ambient_context }}
           GH_AW_WORKFLOW_ID: "ci-healer"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1700,7 +1736,7 @@ jobs:
           GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: ${{ needs.detection.outputs.detection_model_names_unavailable || 'false' }}
           GH_AW_RUN_DETECTION: ${{ needs.detection.outputs.run_detection }}
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1720,7 +1756,7 @@ jobs:
           GH_AW_ENGINE_VERSION: "1.3.6"
           GH_AW_ENGINE_MODEL: "gemini-4-neon-medium"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1740,7 +1776,7 @@ jobs:
           GH_AW_ENGINE_VERSION: "1.3.6"
           GH_AW_ENGINE_MODEL: "gemini-4-neon-medium"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1781,6 +1817,8 @@ jobs:
           GH_AW_ENGINE_API_HOSTS: "generativelanguage.googleapis.com"
           GH_AW_CODE_PUSH_FAILURE_ERRORS: ${{ needs.safe_outputs.outputs.code_push_failure_errors }}
           GH_AW_CODE_PUSH_FAILURE_COUNT: ${{ needs.safe_outputs.outputs.code_push_failure_count }}
+          GH_AW_SAFE_OUTPUTS_APP_TOKEN_MINTING_FAILED: ${{ needs.safe_outputs.outputs.app_token_minting_failed }}
+          GH_AW_CONCLUSION_APP_TOKEN_MINTING_FAILED: ${{ steps.safe-outputs-app-token.outcome == 'failure' }}
           GH_AW_LOCKDOWN_CHECK_FAILED: ${{ needs.activation.outputs.lockdown_check_failed }}
           GH_AW_OAUTH_TOKEN_CHECK_FAILED: ${{ needs.activation.outputs.oauth_token_check_failed }}
           GH_AW_STALE_LOCK_FILE_FAILED: ${{ needs.activation.outputs.stale_lock_file_failed }}
@@ -1797,7 +1835,7 @@ jobs:
           GH_AW_MISSING_DATA_REPORT_AS_FAILURE: "true"
           GH_AW_TIMEOUT_MINUTES: "25"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token || github.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1816,7 +1854,7 @@ jobs:
           GH_AW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_AW_REPORT_FAILED_JOBS: "true"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token || github.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -1858,7 +1896,7 @@ jobs:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_API_URL: ${{ github.api_url }}
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
@@ -2313,7 +2351,7 @@ jobs:
 
   pre_activation:
     name: pre_activation
-    if: "(github.event_name != 'issue_comment' && github.event_name != 'pull_request_review_comment' || contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\"]'), github.event.comment.author_association)) && ((github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment') && (github.event_name == 'issues' && (startsWith(github.event.issue.body, '/heal-ci ') || startsWith(github.event.issue.body, '/heal-ci\n') || startsWith(github.event.issue.body, '/heal-ci\r') || github.event.issue.body == '/heal-ci') || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request != null || github.event_name == 'pull_request_review_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') || github.event_name == 'pull_request' && (startsWith(github.event.pull_request.body, '/heal-ci ') || startsWith(github.event.pull_request.body, '/heal-ci\n') || startsWith(github.event.pull_request.body, '/heal-ci\r') || github.event.pull_request.body == '/heal-ci') || github.event_name == 'discussion' && (startsWith(github.event.discussion.body, '/heal-ci ') || startsWith(github.event.discussion.body, '/heal-ci\n') || startsWith(github.event.discussion.body, '/heal-ci\r') || github.event.discussion.body == '/heal-ci') || github.event_name == 'discussion_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci')) || !(github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment'))"
+    if: "(github.event_name != 'issue_comment' && github.event_name != 'pull_request_review_comment' || contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\"]'), github.event.comment.author_association)) && ((github.repository == 'kotarotaniguchi0523/mac-host-setup' && github.ref == 'refs/heads/main' && github.actor_id == github.repository_owner_id && github.triggering_actor == github.repository_owner) && ((github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment') && (github.event_name == 'issues' && (startsWith(github.event.issue.body, '/heal-ci ') || startsWith(github.event.issue.body, '/heal-ci\n') || startsWith(github.event.issue.body, '/heal-ci\r') || github.event.issue.body == '/heal-ci') || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request == null || github.event_name == 'issue_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') && github.event.issue.pull_request != null || github.event_name == 'pull_request_review_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci') || github.event_name == 'pull_request' && (startsWith(github.event.pull_request.body, '/heal-ci ') || startsWith(github.event.pull_request.body, '/heal-ci\n') || startsWith(github.event.pull_request.body, '/heal-ci\r') || github.event.pull_request.body == '/heal-ci') || github.event_name == 'discussion' && (startsWith(github.event.discussion.body, '/heal-ci ') || startsWith(github.event.discussion.body, '/heal-ci\n') || startsWith(github.event.discussion.body, '/heal-ci\r') || github.event.discussion.body == '/heal-ci') || github.event_name == 'discussion_comment' && (startsWith(github.event.comment.body, '/heal-ci ') || startsWith(github.event.comment.body, '/heal-ci\n') || startsWith(github.event.comment.body, '/heal-ci\r') || github.event.comment.body == '/heal-ci')) || !(github.event_name == 'issues' || github.event_name == 'issue_comment' || github.event_name == 'pull_request' || github.event_name == 'pull_request_review_comment' || github.event_name == 'discussion' || github.event_name == 'discussion_comment')))"
     runs-on: ubuntu-slim
     env:
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
@@ -2406,6 +2444,7 @@ jobs:
       GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/ci-healer.md"
     outputs:
       activation_comment_links: ${{ steps.process_safe_outputs.outputs.activation_comment_links }}
+      app_token_minting_failed: ${{ steps.safe-outputs-app-token.outcome == 'failure' }}
       code_push_failure_count: ${{ steps.process_safe_outputs.outputs.code_push_failure_count }}
       code_push_failure_errors: ${{ steps.process_safe_outputs.outputs.code_push_failure_errors }}
       comment_id: ${{ steps.process_safe_outputs.outputs.comment_id }}
@@ -2464,13 +2503,29 @@ jobs:
         with:
           name: agent
           path: /tmp/gh-aw/
+      - name: Generate GitHub App token
+        id: safe-outputs-app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          skip-token-revoke: false
+          owner: ${{ github.repository_owner }}
+          repositories: |-
+            mac-host-setup
+            win-host-setup
+            sbx-setup
+          github-api-url: ${{ github.api_url }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
       - name: Checkout repository (gh-aw default)
         if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
           fetch-depth: 0
-          token: ${{ secrets.CROSS_REPO_PAT }}
+          token: ${{ secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Checkout kotarotaniguchi0523/win-host-setup into ./repos/win-host-setup
         if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -2478,7 +2533,7 @@ jobs:
           persist-credentials: true
           repository: kotarotaniguchi0523/win-host-setup
           path: ./repos/win-host-setup
-          token: ${{ secrets.CROSS_REPO_PAT }}
+          token: ${{ secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Checkout kotarotaniguchi0523/sbx-setup into ./repos/sbx-setup
         if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -2486,7 +2541,7 @@ jobs:
           persist-credentials: true
           repository: kotarotaniguchi0523/sbx-setup
           path: ./repos/sbx-setup
-          token: ${{ secrets.CROSS_REPO_PAT }}
+          token: ${{ secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Build checkout manifest for safe-outputs handlers
         if: (!cancelled()) && needs.agent.result != 'skipped' && contains(needs.agent.outputs.output_types, 'create_pull_request')
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -2508,7 +2563,7 @@ jobs:
         env:
           GH_AW_GIT_REPOSITORY: ${{ github.repository }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
-          GIT_TOKEN: ${{ secrets.CROSS_REPO_PAT }}
+          GIT_TOKEN: ${{ steps.safe-outputs-app-token.outputs.token }}
           GH_AW_SUBREPO_0: "kotarotaniguchi0523/win-host-setup"
           GH_AW_SUBREPO_1: "kotarotaniguchi0523/sbx-setup"
         run: |
@@ -2540,10 +2595,10 @@ jobs:
           GITHUB_API_URL: ${{ github.api_url }}
           GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"max\":3},\"create_pull_request\":{\"allowed_repos\":[\"kotarotaniguchi0523/mac-host-setup\",\"kotarotaniguchi0523/win-host-setup\",\"kotarotaniguchi0523/sbx-setup\"],\"labels\":[\"ci\",\"bug\"],\"max\":3,\"max_patch_files\":100,\"max_patch_size\":4096,\"protect_top_level_dot_folders\":true,\"protected_files\":[\"package.json\",\"bun.lockb\",\"bunfig.toml\",\"deno.json\",\"deno.jsonc\",\"deno.lock\",\"global.json\",\"NuGet.Config\",\"Directory.Packages.props\",\"mix.exs\",\"mix.lock\",\"go.mod\",\"go.sum\",\"stack.yaml\",\"stack.yaml.lock\",\"pom.xml\",\"build.gradle\",\"build.gradle.kts\",\"settings.gradle\",\"settings.gradle.kts\",\"gradle.properties\",\"package-lock.json\",\"yarn.lock\",\"pnpm-lock.yaml\",\"npm-shrinkwrap.json\",\"requirements.txt\",\"Pipfile\",\"Pipfile.lock\",\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"Gemfile\",\"Gemfile.lock\",\"uv.lock\",\"CODEOWNERS\",\"DESIGN.md\",\"README.md\",\"CONTRIBUTING.md\",\"SECURITY.md\",\"CODE_OF_CONDUCT.md\",\"AGENTS.md\",\"GEMINI.md\"],\"protected_files_policy\":\"request-review\",\"target-repo\":\"kotarotaniguchi0523/mac-host-setup\",\"title_prefix\":\"[ci-healer] \"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{}}"
           GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.CROSS_REPO_PAT }}
-          GH_AW_GITHUB_TOKEN_SOURCE: "unknown"
+          GITHUB_TOKEN: ${{ steps.safe-outputs-app-token.outputs.token }}
+          GH_AW_GITHUB_TOKEN_SOURCE: "app"
         with:
-          github-token: ${{ secrets.CROSS_REPO_PAT }}
+          github-token: ${{ steps.safe-outputs-app-token.outputs.token }}
           script: |
             const path = require('path');
             const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');

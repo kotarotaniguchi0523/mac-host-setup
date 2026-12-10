@@ -10,6 +10,12 @@ on:
   roles:
     - admin
 
+if: >-
+  github.repository == 'kotarotaniguchi0523/mac-host-setup' &&
+  github.ref == 'refs/heads/main' &&
+  github.actor_id == github.repository_owner_id &&
+  github.triggering_actor == github.repository_owner
+
 permissions:
   contents: read
   issues: read
@@ -41,7 +47,10 @@ network:
 tools:
   github:
     toolsets: [default, actions]
-    github-token: ${{ secrets.CROSS_REPO_PAT }}
+    github-app:
+      client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+      private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+      repositories: [mac-host-setup, win-host-setup, sbx-setup]
     allowed-repos:
       - "kotarotaniguchi0523/mac-host-setup"
       - "kotarotaniguchi0523/win-host-setup"
@@ -61,7 +70,10 @@ mcp-servers:
       - "web_fetch_exa"
 
 safe-outputs:
-  github-token: ${{ secrets.CROSS_REPO_PAT }}
+  github-app:
+    client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+    private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+    repositories: [mac-host-setup, win-host-setup, sbx-setup]
   create-pull-request:
     target-repo: "kotarotaniguchi0523/mac-host-setup"
     allowed-repos:
