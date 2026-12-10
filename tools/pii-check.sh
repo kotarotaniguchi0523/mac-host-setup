@@ -50,8 +50,9 @@ if [[ -z "${CI:-}" && "$(git config user.email || true)" != *@users.noreply.gith
 fi
 # Locally only the commits not pushed yet matter; CI checks the whole history once.
 range=(); [[ -z "${CI:-}" ]] && git rev-parse -q --verify '@{upstream}' >/dev/null && range=('@{upstream}..HEAD')
-if git log --format='%ae%n%ce' "${range[@]+"${range[@]}"}" | sort -u |
-  grep -v '@users.noreply.github.com$' | grep -qvxE 'noreply@(anthropic|github)\.com'; then
+if grep -qvxE '.*@users\.noreply\.github\.com|noreply@(anthropic|github)\.com' < <(
+  git log --format='%ae%n%ce' "${range[@]+"${range[@]}"}" | sort -u
+); then
   echo "[pii] history has non-noreply author/committer emails (rewrite before pushing)" >&2
   status=1
 fi
