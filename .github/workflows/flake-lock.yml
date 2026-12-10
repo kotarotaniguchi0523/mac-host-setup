@@ -44,6 +44,8 @@ jobs:
         run: tools/install-nix.sh
       - name: update flake.lock (inputs >= 2 days old)
         id: lock
+        env:
+          GH_TOKEN: ${{ github.token }} # commit dates of the inputs (read only)
         run: tools/ci/flake-lock-update.sh
       - name: push, open / update the PR, enable auto-merge
         if: steps.lock.outputs.changed == 'true'
