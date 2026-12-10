@@ -21,7 +21,7 @@ on:
 
 permissions: {}
 
-# Keyed by branch, so the run that mise-relock / flake-lock dispatch on a PR branch replaces the
+# Keyed by branch, so the run started by a relock push to a PR branch replaces the
 # PR's own run (which saw the stale lockfile).
 concurrency:
   group: ci-${{ github.head_ref || github.ref_name }}

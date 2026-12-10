@@ -1,7 +1,8 @@
 # Daily mise update: pin the newest official release that is at least 2 days old, after verifying
 # its GitHub attestation and GPG-signed SHASUMS256 (tools/ci/mise-bin-update.sh), then regenerate the
-# mise lockfiles with that mise (lockfile fields can change between versions). The PR gets ci.yml
-# dispatched on its branch, where nix builds the host with the new mise.
+# mise lockfiles with that mise (lockfile fields can change between versions). The HoshuHoo App
+# pushes the branch and opens the PR, so its checks (nix builds the host with the new mise) start
+# without maintainer approval.
 name: mise-bin
 
 on:
@@ -24,17 +25,24 @@ jobs:
     name: update pkgs/mise-bin.json
     runs-on: ubuntu-26.04
     permissions:
-      contents: write # push the update branch
-      pull-requests: write # open / update the PR
-      actions: write # dispatch ci.yml on the PR branch
+      contents: read
       attestations: read # gh attestation verify
     timeout-minutes: 15
     env:
-      GH_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }} # gh attestation verify
       BRANCH: mise-bin/update
     steps:
+      - name: HoshuHoo App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          token: ${{ steps.app.outputs.token }}
           persist-credentials: true # zizmor: artipacked -- needed to push the update branch
       - name: verify and pin the newest release (>= 2 days old)
         id: pin
@@ -46,16 +54,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: tools/ci/mise-lock.sh --write
-      - name: push, open / update the PR, start ci
+      - name: push, open / update the PR, enable auto-merge
         if: steps.pin.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
         run: |
           version="$(jq -r .version pkgs/mise-bin.json)"
-          tools/ci/push-and-dispatch.sh "$BRANCH" "chore(deps): update mise to $version (attestation + GPG verified)" \
+          tools/ci/push-branch.sh "$BRANCH" "chore(deps): update mise to $version (attestation + GPG verified)" \
             pkgs/mise-bin.json mise/mise.lock mise/locks mise.lock
           if [[ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]]; then
             gh pr create --head "$BRANCH" --base main --title "chore(deps): update mise to $version" \
               --body "Official release binary, verified with its GitHub attestation and the GPG-signed SHASUMS256 before pinning (tools/ci/mise-bin-update.sh). ci.yml builds the host with it on this branch."
           fi
-          # Merge as soon as the required checks (lint / mise-lock / nix) pass, like Renovate's
-          # minor / patch updates. A merge made with GITHUB_TOKEN starts no push workflows on main.
+          # Merge as soon as the required checks (lint / mise-lock / nix) pass, like Renovate's updates.
           gh pr merge "$BRANCH" --squash --auto

@@ -64,11 +64,11 @@
   },
   "vulnerabilityAlerts": {
     "enabled": true,
-    "description": "Security updates can open at any time once the fixed release is two days old.",
+    "description": "脆弱性アラート由来の更新は、スケジュール・リリース経過日数を迂回して即座に PR を作り、必須チェックが通れば自動マージする",
     "schedule": [
       "at any time"
     ],
-    "minimumReleaseAge": "2 days",
+    "minimumReleaseAge": null,
     "groupName": null,
     "automerge": true,
     "platformAutomerge": true
