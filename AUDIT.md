@@ -19,7 +19,6 @@ nixpkgs の `meta.sourceProvenance` が未設定のパッケージは、nixpkgs 
 |---|---|---|---|---|---|
 | gh | 2.103.3 | B | checksum, github_attestations（A） | **Nix**（A vs B） | 暫定の `~/.local/bin/gh` は撤去する |
 | mise | 2026.11.5（`pkgs/mise-bin.nix`） | **A**（公式リリースバイナリ。GitHub attestation + GPG 署名付き SHASUMS256 を `tools/ci/mise-bin-update.sh` で検証してから版と sha256 を固定、Nix が fetchurl で再検証） | —（自身） | **Nix（公式バイナリ）** | nixpkgs の `mise` は約 3 週間遅れ（nixpkgs 自体が未追従）のため置き換え（2026-11-12）。週次 `mise-bin.yml` が 2 日以上前の最新へ更新 PR |
-| node | 26.13.0 (`nodejs_26`) | B | checksum, gpg（A） | **Nix**（A vs B） | 24 系はグローバルに置かない（プロジェクト単位で mise） |
 | python | 3.15.0 (`python315`) | B | checksum, github_attestations（A） | **Nix**（A vs B） | Windows は 3.15.2。vulnix の結果で再判定（下記） |
 | go | 1.27.3 (`go_1_27`) | B | checksum（C） | **Nix** | |
 | rust | 1.99.0（rustc/cargo/clippy/rustfmt） | B | [none]（E） | **Nix** | Windows は rustup |
@@ -45,6 +44,7 @@ nixpkgs の `meta.sourceProvenance` が未設定のパッケージは、nixpkgs 
 
 | ツール | 理由 | mise の Security |
 |---|---|---|
+| `node` | nixpkgs の `nodejs_26` が 26.14.0 のままで 2026-12-09 セキュリティリリース（CVE-2026-143941 / 143942 / 143943 / 143948 の High 4 件を含む計 17 件）が未修正のため移行（2026-12-10、AGENTS.md 判定 3）。24 系はグローバルに置かずプロジェクト単位で mise | checksum (sha256), gpg（A：`mise lock` 時に `SHASUMS256.txt.sig` を内蔵 OpenPGP 検証、導入時は `mise.lock` の sha256 を検証） |
 | `aqua:k1LoW/mo` | nixpkgs の `mo` は別物（mustache の bash 実装、darwin 非対応） | checksum（C） |
 | `github:microsoft/waza` | nixpkgs に無い | checksum（C） |
 | `aqua:microsoft/tgrep` | nixpkgs に無い | checksum（C） |

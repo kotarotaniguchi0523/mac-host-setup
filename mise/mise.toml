@@ -4,6 +4,9 @@
 # Only tools whose decision in AUDIT.md is "mise" belong here (AGENTS.md: Nix first, mise when its
 # verification level is clearly higher, or when nixpkgs cannot provide it). Exact pins only.
 [tools]
+# Moved from Nix (AGENTS.md rule 3: nixpkgs nodejs_26 26.14.0 lacks the 2026-12-09 security
+# release; mise core:node verifies SHASUMS256.txt.sig at lock time and sha256 on install, AUDIT.md).
+node                          = "26.15.0"
 # Moved from Nix (nixpkgs had not packaged a newer release for 39 / 102 days, AUDIT.md).
 pnpm                          = "12.23.0"
 "npm:textlint"                = "16.1.3"
