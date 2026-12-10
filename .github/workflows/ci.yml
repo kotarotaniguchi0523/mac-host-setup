@@ -65,6 +65,10 @@ jobs:
       - uses: ./.github/actions/setup-mise
         with:
           install: "true"
+      - name: Verify HoshuHoo workflows and Infisical credential wiring
+        run: |
+          mise exec -- python3 tools/ci/hoshuhoo/compile.py
+          git diff --exit-code -- .github/workflows/ci-healer.lock.yml .github/workflows/deps-agent.lock.yml
       - name: hk (all files)
         env:
           HK_SKIP_STEPS: nixfmt,flake-check # need Nix; run in the nix job

@@ -21,6 +21,7 @@ permissions:
   issues: read
   pull-requests: read
   actions: read
+  vulnerability-alerts: read
   security-events: read
 
 checkout:
@@ -73,6 +74,14 @@ mcp-servers:
       - "web_fetch_exa"
 
 safe-outputs:
+  threat-detection:
+    engine:
+      id: copilot
+      env:
+        COPILOT_PROVIDER_TYPE: openai
+        COPILOT_PROVIDER_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
+        COPILOT_PROVIDER_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        COPILOT_MODEL: gemini-4-neon
   github-app:
     client-id: ${{ vars.NEON_APP_CLIENT_ID }}
     private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
