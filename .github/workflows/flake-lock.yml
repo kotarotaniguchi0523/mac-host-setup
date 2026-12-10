@@ -1,11 +1,11 @@
-# Weekly flake.lock update: each input moves to its newest commit that is at least 2 days old
+# Daily flake.lock update: each input moves to its newest commit that is at least 2 days old
 # (tools/ci/flake-lock-update.sh). ci.yml is dispatched on the PR branch and builds the system there
 # (pushes made with GITHUB_TOKEN do not trigger workflows by themselves).
 name: flake-lock
 
 on:
   schedule:
-    - cron: "0 21 * * 0" # Mon 06:00 JST
+    - cron: "11 21 * * *" # daily 06:11 JST
   workflow_dispatch:
 
 permissions: {}

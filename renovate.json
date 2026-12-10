@@ -11,7 +11,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": [
-    "before 6am every weekday"
+    "before 6am every day"
   ],
   "minimumReleaseAge": "2 days",
   "labels": [
@@ -64,11 +64,11 @@
   },
   "vulnerabilityAlerts": {
     "enabled": true,
-    "description": "脆弱性アラート由来の更新は、スケジュール・リリース経過日数・Dashboard 承認を迂回して即座に PR を作り、必須チェックが通れば自動マージする",
+    "description": "Security updates can open at any time once the fixed release is two days old.",
     "schedule": [
       "at any time"
     ],
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "2 days",
     "groupName": null,
     "automerge": true,
     "platformAutomerge": true

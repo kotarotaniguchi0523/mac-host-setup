@@ -1,4 +1,4 @@
-# Weekly mise update: pin the newest official release that is at least 2 days old, after verifying
+# Daily mise update: pin the newest official release that is at least 2 days old, after verifying
 # its GitHub attestation and GPG-signed SHASUMS256 (tools/ci/mise-bin-update.sh), then regenerate the
 # mise lockfiles with that mise (lockfile fields can change between versions). The PR gets ci.yml
 # dispatched on its branch, where nix builds the host with the new mise.
@@ -6,7 +6,7 @@ name: mise-bin
 
 on:
   schedule:
-    - cron: "0 21 * * 2" # Wed 06:00 JST
+    - cron: "41 21 * * *" # daily 06:41 JST
   workflow_dispatch:
 
 permissions: {}

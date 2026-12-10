@@ -16,6 +16,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "37 20 * * *" # daily Skills audit at 05:37 JST
 
 permissions: {}
 
@@ -31,6 +33,7 @@ defaults:
 
 jobs:
   changes:
+    if: github.event_name != 'schedule'
     name: changes
     runs-on: ubuntu-26.04
     permissions:
@@ -52,6 +55,7 @@ jobs:
         run: tools/ci/changes.sh "$BASE" HEAD
 
   lint:
+    if: github.event_name != 'schedule'
     name: lint
     runs-on: ubuntu-26.04
     permissions:
@@ -95,7 +99,7 @@ jobs:
   skills:
     name: skills
     needs: changes
-    if: needs.changes.outputs.skills == 'true'
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || needs.changes.outputs.skills == 'true') }}
     runs-on: macos-26
     permissions:
       contents: read
