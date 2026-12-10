@@ -43,6 +43,9 @@ network:
     - python
     - go
     - rust
+    - api.deps.dev
+    - api.osv.dev
+    - vuln.go.dev
     - mcp.context7.com
     - mcp.exa.ai
 
@@ -128,6 +131,9 @@ Inspect all dependency manifests across all three repositories regardless of lan
 - APM Skills (`skills/apm.yml`, `skills/apm.lock.yaml`), Winget / Scoop / Docker / Sandbox manifests
 
 ### Priority 1: Dependabot & Security Alerts
+- On every run, including when GitHub reports zero alerts, inventory the tracked lockfiles and workspaces in each checkout. Run the matching read-only ecosystem auditor against the resolved dependencies, including dev dependencies. For npm locks use `npm audit --json --ignore-scripts`, for pnpm use `pnpm audit --json`, and for Yarn use the audit command supported by its pinned major. For Python, Rust, Go, PHP, Ruby and other ecosystems, use the repository's declared scanner or the applicable tool (e.g. pip-audit against locked requirements, cargo audit, govulncheck, composer audit or bundler-audit). Preserve the original lockfile during diagnosis. Record which repo, lockfile, command and advisory each result belongs to.
+- Also run Uzomuzo in the Linux sandbox to identify abandoned or end-of-life dependencies and Actions. Fetch `https://github.com/future-architect/uzomuzo-oss/releases/download/v0.12.1/uzomuzo-oss_0.12.1_linux_amd64.tar.gz` into a temporary directory. Verify its SHA-256 is `ed33e084118a974ec61fa67625cb6bf796eb1539a306b3a0e9222d2288046642` before extracting the single `uzomuzo` binary. Run `uzomuzo scan --file <workflow> --format json` on tracked Actions workflows and scan locked public dependencies via an existing CycloneDX SBOM (`--sbom <file> --show-transitive`) or a file of versioned public package URLs (`--file <purl-list>`). Keep private dependency identifiers off public services. Verify upstream maintenance evidence before proposing a replacement.
+- Distinguish reported advisories from scanner execution errors, unsupported lock formats and partial network coverage. Record incomplete scans in the run summary even when no PR is warranted. Deduplicate findings across scanners and GitHub alerts, apply the release-age rule to fixes, and rerun the relevant audit on proposed changes.
 - Check open Dependabot alerts, code scanning alerts, and open security PRs across all three repositories.
 - Use **Context7** (`resolve-library-id`, `query-docs`) and **Exa** (`web_search_exa`, `web_fetch_exa`) to verify patched versions, migration notes, and upstream advisories.
 - Prepare a clean fix PR for each affected repository (using `repo: "${{ github.repository_owner }}/<name>"` in `create-pull-request`), updating lockfiles and documenting the CVE/GHSA fixed.
