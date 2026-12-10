@@ -16,8 +16,7 @@
   home.packages = with pkgs; [
     # --- base (mise itself comes from programs.mise below)
     gh
-    # --- runtimes (only the default line is global; older lines are per project via mise)
-    nodejs_26
+    # --- runtimes (node moved to mise/mise.toml per AGENTS.md rule 3 / AUDIT.md; older lines are per project via mise)
     # pip included, so `pip` / `pip3` are this Python's (not macOS's /usr/bin/pip3 = Python 3.9).
     # Installs outside a venv are still refused: PIP_REQUIRE_VIRTUALENV (mise/mise.toml [env]).
     (python315.withPackages (ps: [ ps.pip ]))
