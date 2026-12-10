@@ -11,7 +11,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": [
-    "before 6am every weekday"
+    "before 6am every day"
   ],
   "minimumReleaseAge": "2 days",
   "labels": [
@@ -25,31 +25,11 @@
   "rebaseWhen": "auto",
   "prConcurrentLimit": 3,
   "prHourlyLimit": 0,
-  "branchConcurrentLimit": 0,
   "packageRules": [
     {
-      "description": "グループ1: mise のツール一式を 1 PR にまとめる",
-      "matchManagers": [
-        "mise"
-      ],
-      "groupName": "mise tools",
-      "groupSlug": "mise-tools"
-    },
-    {
-      "description": "グループ2: GitHub Actions 一式を 1 PR にまとめる（コミット SHA 固定）",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "groupName": "GitHub Actions",
-      "groupSlug": "github-actions"
-    },
-    {
-      "description": "グループ3: Skills（APM）を 1 PR にまとめる（apm.yml の owner/repo#ref を更新）",
-      "matchManagers": [
-        "apm"
-      ],
-      "groupName": "Skills (APM)",
-      "groupSlug": "skills-apm"
+      "description": "Update each dependency independently, including preset groups",
+      "matchPackageNames": ["*"],
+      "groupName": null
     },
     {
       "description": "flake.lock は Renovate ではなく専用 workflow（2日以上前の commit にだけ更新）で更新する（PLAN.md）",
@@ -84,7 +64,7 @@
   },
   "vulnerabilityAlerts": {
     "enabled": true,
-    "description": "脆弱性アラート由来の更新は、スケジュール・リリース経過日数・Dashboard 承認を迂回して即座に PR を作り、必須チェックが通れば自動マージする",
+    "description": "脆弱性アラート由来の更新は、スケジュール・リリース経過日数を迂回して即座に PR を作り、必須チェックが通れば自動マージする",
     "schedule": [
       "at any time"
     ],

@@ -28,7 +28,10 @@ local all = new Mapping<String, Step> {
         glob = List("**/*.nix", "flake.lock")
         check = "nix flake check --impure --no-build"
     }
-    ["jactionlint"] = Builtins.jactionlint
+    ["jactionlint"] = (Builtins.jactionlint) {
+        // gh-aw *.lock.yml files are compiled with roles:[admin] guards and gh-aw's own security linters.
+        exclude = List(".github/workflows/*.lock.yml")
+    }
     ["pinact"] = new Step {
         glob = List(".github/workflows/*.yml")
         check = "pinact run --fix=false --no-api"

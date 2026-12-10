@@ -19,6 +19,34 @@ url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/bett
 url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237732"
 provenance = "cosign"
 
+[[tools."github:githubnext/gh-aw"]]
+version = "1.4.8"
+backend = "github:githubnext/gh-aw"
+specifiers = ["v1.4.8"]
+
+[tools."github:githubnext/gh-aw".options]
+asset_pattern = "linux-amd64"
+
+[tools."github:githubnext/gh-aw"."platforms.linux-x64"]
+checksum = "sha256:706ecc3eb412d19e0fa4059c87bf8e18c945e61d1e599792697e76886a567826"
+url = "https://github.com/githubnext/gh-aw/releases/download/v1.4.8/linux-amd64"
+url_api = "https://api.github.com/repos/githubnext/gh-aw/releases/assets/835388020"
+provenance = "github-attestations"
+
+[[tools."github:githubnext/gh-aw"]]
+version = "1.4.8"
+backend = "github:githubnext/gh-aw"
+specifiers = ["v1.4.8"]
+
+[tools."github:githubnext/gh-aw".options]
+asset_pattern = "darwin-arm64"
+
+[tools."github:githubnext/gh-aw"."platforms.macos-arm64"]
+checksum = "sha256:54e848b426e22953406808571acda1def0113596bb5b667474675a698609d2f2"
+url = "https://github.com/githubnext/gh-aw/releases/download/v1.4.8/darwin-arm64"
+url_api = "https://api.github.com/repos/githubnext/gh-aw/releases/assets/835387904"
+provenance = "github-attestations"
+
 [[tools."github:jdx/jactionlint"]]
 version = "2.7.1"
 backend = "github:jdx/jactionlint"

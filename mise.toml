@@ -6,6 +6,7 @@ betterleaks = "v1.10.1"   # secret scan (self-contained binary)
 shellcheck  = "0.12.0"  # tools/*.sh
 "github:jdx/jactionlint" = "v2.7.1"  # GitHub Actions lint
 pinact      = "5.0.2"   # `uses:` must be pinned to a commit SHA
+"github:githubnext/gh-aw" = { version = "v1.4.8", rename_exe = "gh-aw", platforms = { macos-arm64 = { asset_pattern = "darwin-arm64" }, linux-x64 = { asset_pattern = "linux-amd64" } } } # GitHub Agentic Workflows compiler
 
 # paranoid is a global-only setting (mise ignores it in project configs)
 [settings]

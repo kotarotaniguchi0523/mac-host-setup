@@ -8,8 +8,8 @@ dependencies:
 - repo_url: artifactshare/artifactshare
   name: artifactshare
   host: github.com
-  resolved_commit: 98e59779b56ecfb84afbf565b4ebd143d886f3d3
-  resolved_ref: 98e59779b56ecfb84afbf565b4ebd143d886f3d3
+  resolved_commit: e74d2d247e96897c2571d6e9f288e7b6658a47e4
+  resolved_ref: e74d2d247e96897c2571d6e9f288e7b6658a47e4
   version: unknown
   virtual_path: packages/cli/skills/artifactshare
   is_virtual: true
@@ -52,49 +52,49 @@ dependencies:
   - .gemini/config/skills/artifactshare/references/upload-path-safety.md
   - .gemini/config/skills/artifactshare/references/version-labels.md
   deployed_file_hashes:
-    .agents/skills/artifactshare/LICENSE: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
-    .agents/skills/artifactshare/SKILL.md: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
-    .agents/skills/artifactshare/references/authentication-profiles-skills.md: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
-    .agents/skills/artifactshare/references/comments.md: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+    .agents/skills/artifactshare/LICENSE: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
+    .agents/skills/artifactshare/SKILL.md: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
+    .agents/skills/artifactshare/references/authentication-profiles-skills.md: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
+    .agents/skills/artifactshare/references/comments.md: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
     .agents/skills/artifactshare/references/local-write-recovery.md: sha256:3c2769ce19d7feeb661f3d2330711a4b8156a98087aca7b13847c9ab6553fc4b
-    .agents/skills/artifactshare/references/organize-settings.md: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
-    .agents/skills/artifactshare/references/preview.md: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
-    .agents/skills/artifactshare/references/rest-api-only.md: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
-    .agents/skills/artifactshare/references/static-sites.md: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+    .agents/skills/artifactshare/references/organize-settings.md: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
+    .agents/skills/artifactshare/references/preview.md: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
+    .agents/skills/artifactshare/references/rest-api-only.md: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
+    .agents/skills/artifactshare/references/static-sites.md: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
     .agents/skills/artifactshare/references/upload-path-safety.md: sha256:bfb2424ddb39d39c97a2a656eca9e0cf4ca15f0598d62bc4ffee7f0bf232d015
     .agents/skills/artifactshare/references/version-labels.md: sha256:28e97214b093f0d7f78e0c70c31fdf46d548275f0c929a4d498be66a2743494f
-    .claude/skills/artifactshare/LICENSE: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
-    .claude/skills/artifactshare/SKILL.md: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
-    .claude/skills/artifactshare/references/authentication-profiles-skills.md: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
-    .claude/skills/artifactshare/references/comments.md: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+    .claude/skills/artifactshare/LICENSE: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
+    .claude/skills/artifactshare/SKILL.md: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
+    .claude/skills/artifactshare/references/authentication-profiles-skills.md: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
+    .claude/skills/artifactshare/references/comments.md: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
     .claude/skills/artifactshare/references/local-write-recovery.md: sha256:3c2769ce19d7feeb661f3d2330711a4b8156a98087aca7b13847c9ab6553fc4b
-    .claude/skills/artifactshare/references/organize-settings.md: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
-    .claude/skills/artifactshare/references/preview.md: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
-    .claude/skills/artifactshare/references/rest-api-only.md: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
-    .claude/skills/artifactshare/references/static-sites.md: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+    .claude/skills/artifactshare/references/organize-settings.md: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
+    .claude/skills/artifactshare/references/preview.md: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
+    .claude/skills/artifactshare/references/rest-api-only.md: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
+    .claude/skills/artifactshare/references/static-sites.md: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
     .claude/skills/artifactshare/references/upload-path-safety.md: sha256:bfb2424ddb39d39c97a2a656eca9e0cf4ca15f0598d62bc4ffee7f0bf232d015
     .claude/skills/artifactshare/references/version-labels.md: sha256:28e97214b093f0d7f78e0c70c31fdf46d548275f0c929a4d498be66a2743494f
-    .gemini/config/skills/artifactshare/LICENSE: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
-    .gemini/config/skills/artifactshare/SKILL.md: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
-    .gemini/config/skills/artifactshare/references/authentication-profiles-skills.md: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
-    .gemini/config/skills/artifactshare/references/comments.md: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+    .gemini/config/skills/artifactshare/LICENSE: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
+    .gemini/config/skills/artifactshare/SKILL.md: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
+    .gemini/config/skills/artifactshare/references/authentication-profiles-skills.md: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
+    .gemini/config/skills/artifactshare/references/comments.md: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
     .gemini/config/skills/artifactshare/references/local-write-recovery.md: sha256:3c2769ce19d7feeb661f3d2330711a4b8156a98087aca7b13847c9ab6553fc4b
-    .gemini/config/skills/artifactshare/references/organize-settings.md: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
-    .gemini/config/skills/artifactshare/references/preview.md: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
-    .gemini/config/skills/artifactshare/references/rest-api-only.md: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
-    .gemini/config/skills/artifactshare/references/static-sites.md: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+    .gemini/config/skills/artifactshare/references/organize-settings.md: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
+    .gemini/config/skills/artifactshare/references/preview.md: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
+    .gemini/config/skills/artifactshare/references/rest-api-only.md: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
+    .gemini/config/skills/artifactshare/references/static-sites.md: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
     .gemini/config/skills/artifactshare/references/upload-path-safety.md: sha256:bfb2424ddb39d39c97a2a656eca9e0cf4ca15f0598d62bc4ffee7f0bf232d015
     .gemini/config/skills/artifactshare/references/version-labels.md: sha256:28e97214b093f0d7f78e0c70c31fdf46d548275f0c929a4d498be66a2743494f
-  content_hash: sha256:c6b9afe159ecb7aec6ea32788e24a22a3e15c10b1817c5e1f92193b2ac61b898
+  content_hash: sha256:f49ce9dd99340f7722b814c495db6cf3802b2a353181fd78fcbee34f1588cf74
   carried_licenses:
   - path: LICENSE
     source: packages/cli/LICENSE
-    hash: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
+    hash: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: 0dffb882834bedd3c798ca9d2917a2bf20b353cf
-  resolved_ref: 0dffb882834bedd3c798ca9d2917a2bf20b353cf
+  resolved_commit: 06377349c31c24f57139887308a288158eb309c9
+  resolved_ref: 06377349c31c24f57139887308a288158eb309c9
   version: unknown
   virtual_path: skills/waza
   is_virtual: true
@@ -111,12 +111,12 @@ dependencies:
   - .gemini/config/skills/waza/SKILL.md
   deployed_file_hashes:
     .agents/skills/waza/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .agents/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+    .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
     .claude/skills/waza/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .claude/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+    .claude/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
     .gemini/config/skills/waza/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .gemini/config/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
-  content_hash: sha256:24d8325792a7b2bf4b2ea8803159721adda1bf8bd8ba01a0b9ef8fd9debb3824
+    .gemini/config/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
+  content_hash: sha256:6c30849947f2d1ff0907d4d537a9c274e3a43561ff071e1b3247803be8193a2b
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -124,8 +124,8 @@ dependencies:
 - repo_url: microsoft/waza
   name: waza-interactive
   host: github.com
-  resolved_commit: 0dffb882834bedd3c798ca9d2917a2bf20b353cf
-  resolved_ref: 0dffb882834bedd3c798ca9d2917a2bf20b353cf
+  resolved_commit: 06377349c31c24f57139887308a288158eb309c9
+  resolved_ref: 06377349c31c24f57139887308a288158eb309c9
   version: unknown
   virtual_path: skills/waza-interactive
   is_virtual: true
@@ -145,15 +145,15 @@ dependencies:
   - .gemini/config/skills/waza-interactive/tests/eval.yaml
   deployed_file_hashes:
     .agents/skills/waza-interactive/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .agents/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+    .agents/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .agents/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
     .claude/skills/waza-interactive/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .claude/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+    .claude/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .claude/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
     .gemini/config/skills/waza-interactive/LICENSE: sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-    .gemini/config/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+    .gemini/config/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .gemini/config/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
-  content_hash: sha256:c732ed2247f82ce9e0ce8560afcee88793aabdfdde126d45116be9bbaaac583d
+  content_hash: sha256:913f0e8dc5832ca64b847f9ea0ea753e00e9d4fefad470fdfecd2cdd6767dca8
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -504,8 +504,8 @@ dependencies:
 - repo_url: nanaism/yomiyasu
   name: yomiyasu
   host: github.com
-  resolved_commit: fbd4e420fb71a6ba90f475898cf611ccb6a08cb2
-  resolved_ref: fbd4e420fb71a6ba90f475898cf611ccb6a08cb2
+  resolved_commit: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
+  resolved_ref: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
   version: unknown
   virtual_path: skills/yomiyasu
   is_virtual: true
@@ -642,7 +642,7 @@ dependencies:
   - .gemini/config/skills/yomiyasu/scripts/yomiyasu_lint.py
   deployed_file_hashes:
     .agents/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .agents/skills/yomiyasu/SKILL.md: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+    .agents/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
     .agents/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .agents/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .agents/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
@@ -678,13 +678,13 @@ dependencies:
     .agents/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
     .agents/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .agents/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
-    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
-    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
-    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
-    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
     .claude/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .claude/skills/yomiyasu/SKILL.md: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+    .claude/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
     .claude/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .claude/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .claude/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
@@ -720,13 +720,13 @@ dependencies:
     .claude/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
     .claude/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .claude/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .claude/skills/yomiyasu/scripts/markdown_visibility.py: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
-    .claude/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
-    .claude/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
-    .claude/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
-    .claude/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+    .claude/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+    .claude/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+    .claude/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+    .claude/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+    .claude/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
     .gemini/config/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .gemini/config/skills/yomiyasu/SKILL.md: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+    .gemini/config/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
     .gemini/config/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .gemini/config/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .gemini/config/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
@@ -762,17 +762,17 @@ dependencies:
     .gemini/config/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
     .gemini/config/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .gemini/config/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .gemini/config/skills/yomiyasu/scripts/markdown_visibility.py: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
-    .gemini/config/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
-    .gemini/config/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
-    .gemini/config/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
-    .gemini/config/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
-  content_hash: sha256:f0a071ae587431610c7cfa98250055481c31ef00cef114e1cbeff8a42686d663
+    .gemini/config/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+    .gemini/config/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+    .gemini/config/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+    .gemini/config/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+    .gemini/config/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
+  content_hash: sha256:6b46a2555eb4bf80cac7fde0d29717ecd5bf10485b204c58ea635c3464f35e96
 - repo_url: nushell/nu_scripts
   name: nu_scripts
   host: github.com
-  resolved_commit: 9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10
-  resolved_ref: 9bd0c65b9eee45ee748bfba00b2ac50c2fb62c10
+  resolved_commit: 2a068d1e16640b2ff616192e969f0908861537e6
+  resolved_ref: 2a068d1e16640b2ff616192e969f0908861537e6
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -828,7 +828,7 @@ dependencies:
     .gemini/config/skills/nushell/references/data-analysis.md: sha256:50e1fd9fc366ceb7cad11d78ef448b095d304a6d8e99f751daa969eab4d1236b
     .gemini/config/skills/nushell/references/http-transport.md: sha256:080ad01ee92b9e28c76be0f2d358a9deef9d84a2dd4e73ca44eb1af0373a2b1e
     .gemini/config/skills/nushell/references/types-and-syntax.md: sha256:c24386f664b9c525457ab2265a1510af286b8abbaa05476fcb84cff8584f8f13
-  content_hash: sha256:dec05bb598c683b4ba03d5feed487e9c435327ef6e92961bb04c06e50b2663ba
+  content_hash: sha256:3f093ae9aead11dafe7fb3a3bace26724c51a7183c68bfa4ea125890afb82981
   carried_licenses:
   - path: skills/nushell/LICENSE
     source: LICENSE
@@ -836,8 +836,8 @@ dependencies:
 - repo_url: vercel-labs/agent-browser
   name: agent-browser
   host: github.com
-  resolved_commit: 0a923358ea989d7602f0d06507ad3447c62ffe9b
-  resolved_ref: 0a923358ea989d7602f0d06507ad3447c62ffe9b
+  resolved_commit: f0a98351ec920bd826b22c98dacf8414f04b9832
+  resolved_ref: f0a98351ec920bd826b22c98dacf8414f04b9832
   version: unknown
   virtual_path: skills/agent-browser
   is_virtual: true
@@ -867,8 +867,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop
   host: github.com
-  resolved_commit: b0b7277bea09b770ef9d1fb45aad667bc432cd57
-  resolved_ref: b0b7277bea09b770ef9d1fb45aad667bc432cd57
+  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
   version: unknown
   virtual_path: skills/agent-desktop
   is_virtual: true
@@ -877,44 +877,20 @@ dependencies:
   - .agents/skills/agent-desktop
   - .agents/skills/agent-desktop/LICENSE
   - .agents/skills/agent-desktop/SKILL.md
-  - .agents/skills/agent-desktop/references/commands-interaction.md
-  - .agents/skills/agent-desktop/references/commands-observation.md
-  - .agents/skills/agent-desktop/references/commands-system.md
-  - .agents/skills/agent-desktop/references/workflows.md
   - .claude/skills/agent-desktop
   - .claude/skills/agent-desktop/LICENSE
   - .claude/skills/agent-desktop/SKILL.md
-  - .claude/skills/agent-desktop/references/commands-interaction.md
-  - .claude/skills/agent-desktop/references/commands-observation.md
-  - .claude/skills/agent-desktop/references/commands-system.md
-  - .claude/skills/agent-desktop/references/workflows.md
   - .gemini/config/skills/agent-desktop
   - .gemini/config/skills/agent-desktop/LICENSE
   - .gemini/config/skills/agent-desktop/SKILL.md
-  - .gemini/config/skills/agent-desktop/references/commands-interaction.md
-  - .gemini/config/skills/agent-desktop/references/commands-observation.md
-  - .gemini/config/skills/agent-desktop/references/commands-system.md
-  - .gemini/config/skills/agent-desktop/references/workflows.md
   deployed_file_hashes:
     .agents/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/agent-desktop/SKILL.md: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-    .agents/skills/agent-desktop/references/commands-interaction.md: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-    .agents/skills/agent-desktop/references/commands-observation.md: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-    .agents/skills/agent-desktop/references/commands-system.md: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-    .agents/skills/agent-desktop/references/workflows.md: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
+    .agents/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
     .claude/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .claude/skills/agent-desktop/SKILL.md: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-    .claude/skills/agent-desktop/references/commands-interaction.md: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-    .claude/skills/agent-desktop/references/commands-observation.md: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-    .claude/skills/agent-desktop/references/commands-system.md: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-    .claude/skills/agent-desktop/references/workflows.md: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
+    .claude/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
     .gemini/config/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .gemini/config/skills/agent-desktop/SKILL.md: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-    .gemini/config/skills/agent-desktop/references/commands-interaction.md: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-    .gemini/config/skills/agent-desktop/references/commands-observation.md: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-    .gemini/config/skills/agent-desktop/references/commands-system.md: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-    .gemini/config/skills/agent-desktop/references/workflows.md: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
-  content_hash: sha256:3796beca0aeb0bed60137ddc34cd4f14e9229eb042c78ebd97e8e8c98e42baf9
+    .gemini/config/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+  content_hash: sha256:f565aa18ff425f4a50eeb2ba2b4f4ef9b7eb94020c3dc4044d7cbf5304119477
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -922,8 +898,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop-macos
   host: github.com
-  resolved_commit: b0b7277bea09b770ef9d1fb45aad667bc432cd57
-  resolved_ref: b0b7277bea09b770ef9d1fb45aad667bc432cd57
+  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
   version: unknown
   virtual_path: skills/agent-desktop-macos
   is_virtual: true
@@ -932,26 +908,20 @@ dependencies:
   - .agents/skills/agent-desktop-macos
   - .agents/skills/agent-desktop-macos/LICENSE
   - .agents/skills/agent-desktop-macos/SKILL.md
-  - .agents/skills/agent-desktop-macos/references/troubleshooting.md
   - .claude/skills/agent-desktop-macos
   - .claude/skills/agent-desktop-macos/LICENSE
   - .claude/skills/agent-desktop-macos/SKILL.md
-  - .claude/skills/agent-desktop-macos/references/troubleshooting.md
   - .gemini/config/skills/agent-desktop-macos
   - .gemini/config/skills/agent-desktop-macos/LICENSE
   - .gemini/config/skills/agent-desktop-macos/SKILL.md
-  - .gemini/config/skills/agent-desktop-macos/references/troubleshooting.md
   deployed_file_hashes:
     .agents/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/agent-desktop-macos/SKILL.md: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-    .agents/skills/agent-desktop-macos/references/troubleshooting.md: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
+    .agents/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
     .claude/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .claude/skills/agent-desktop-macos/SKILL.md: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-    .claude/skills/agent-desktop-macos/references/troubleshooting.md: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
+    .claude/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
     .gemini/config/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .gemini/config/skills/agent-desktop-macos/SKILL.md: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-    .gemini/config/skills/agent-desktop-macos/references/troubleshooting.md: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
-  content_hash: sha256:c85c7042f941ccbd35988b842054807b979c0c69efd0bc33ccac353a6397d058
+    .gemini/config/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+  content_hash: sha256:45d9ac3a2ce8b5d1a1082b132d12675b9dfeb524c14a7680cabed982aa89c171
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1048,16 +1018,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-- kind: project-relative
-  target: antigravity
-  value: .gemini/config/skills/agent-desktop-macos/references/troubleshooting.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop-macos
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
+  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/agent-desktop/LICENSE
@@ -1075,43 +1036,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-- kind: project-relative
-  target: antigravity
-  value: .gemini/config/skills/agent-desktop/references/commands-interaction.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-- kind: project-relative
-  target: antigravity
-  value: .gemini/config/skills/agent-desktop/references/commands-observation.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-- kind: project-relative
-  target: antigravity
-  value: .gemini/config/skills/agent-desktop/references/commands-system.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-- kind: project-relative
-  target: antigravity
-  value: .gemini/config/skills/agent-desktop/references/workflows.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
+  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare
@@ -1129,7 +1054,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
+  content_hash: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/SKILL.md
@@ -1138,7 +1063,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
+  content_hash: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/authentication-profiles-skills.md
@@ -1147,7 +1072,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
+  content_hash: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/comments.md
@@ -1156,7 +1081,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+  content_hash: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/local-write-recovery.md
@@ -1174,7 +1099,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
+  content_hash: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/preview.md
@@ -1183,7 +1108,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
+  content_hash: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/rest-api-only.md
@@ -1192,7 +1117,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
+  content_hash: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/static-sites.md
@@ -1201,7 +1126,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+  content_hash: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare/references/upload-path-safety.md
@@ -1786,7 +1711,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
-  content_hash: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+  content_hash: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/waza-interactive/tests/eval.yaml
@@ -1813,7 +1738,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
-  content_hash: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+  content_hash: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu
@@ -1840,7 +1765,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu/UNICODE-LICENSE.txt
@@ -2164,7 +2089,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
+  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu/scripts/yomiyasu_check.py
@@ -2173,7 +2098,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
+  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu/scripts/yomiyasu_diff.py
@@ -2182,7 +2107,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
+  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu/scripts/yomiyasu_hook.py
@@ -2191,7 +2116,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
+  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/yomiyasu/scripts/yomiyasu_lint.py
@@ -2200,7 +2125,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
 - kind: project-relative
   target: claude
   value: .claude/skills/agent-browser
@@ -2263,16 +2188,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-- kind: project-relative
-  target: claude
-  value: .claude/skills/agent-desktop-macos/references/troubleshooting.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop-macos
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
+  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
 - kind: project-relative
   target: claude
   value: .claude/skills/agent-desktop/LICENSE
@@ -2290,43 +2206,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-- kind: project-relative
-  target: claude
-  value: .claude/skills/agent-desktop/references/commands-interaction.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/agent-desktop/references/commands-observation.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-- kind: project-relative
-  target: claude
-  value: .claude/skills/agent-desktop/references/commands-system.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-- kind: project-relative
-  target: claude
-  value: .claude/skills/agent-desktop/references/workflows.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
+  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare
@@ -2344,7 +2224,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
+  content_hash: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/SKILL.md
@@ -2353,7 +2233,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
+  content_hash: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/authentication-profiles-skills.md
@@ -2362,7 +2242,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
+  content_hash: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/comments.md
@@ -2371,7 +2251,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+  content_hash: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/local-write-recovery.md
@@ -2389,7 +2269,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
+  content_hash: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/preview.md
@@ -2398,7 +2278,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
+  content_hash: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/rest-api-only.md
@@ -2407,7 +2287,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
+  content_hash: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/static-sites.md
@@ -2416,7 +2296,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+  content_hash: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare/references/upload-path-safety.md
@@ -3001,7 +2881,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
-  content_hash: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+  content_hash: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
 - kind: project-relative
   target: claude
   value: .claude/skills/waza-interactive/tests/eval.yaml
@@ -3028,7 +2908,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
-  content_hash: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+  content_hash: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu
@@ -3055,7 +2935,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu/UNICODE-LICENSE.txt
@@ -3379,7 +3259,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
+  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu/scripts/yomiyasu_check.py
@@ -3388,7 +3268,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
+  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu/scripts/yomiyasu_diff.py
@@ -3397,7 +3277,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
+  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu/scripts/yomiyasu_hook.py
@@ -3406,7 +3286,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
+  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
 - kind: project-relative
   target: claude
   value: .claude/skills/yomiyasu/scripts/yomiyasu_lint.py
@@ -3415,7 +3295,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
 - kind: project-relative
   target: codex
   value: .agents/skills/agent-browser
@@ -3478,16 +3358,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:a208c50fe894da9bc15ad75ee6f585df319c40e828ffc87e6d067397d2c351af
-- kind: project-relative
-  target: codex
-  value: .agents/skills/agent-desktop-macos/references/troubleshooting.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop-macos
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:600456fbccbf0fdcc0a1facbab95f92c3ab28f990e41964036aa3efd4d541495
+  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
 - kind: project-relative
   target: codex
   value: .agents/skills/agent-desktop/LICENSE
@@ -3505,43 +3376,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:abd913be10552c028e461e0a45c20e3734a7a1e5251fc2f9ef6fd63fdd606a6e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/agent-desktop/references/commands-interaction.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:5ef8a87be8aed9b0102adb3c332dcd50586c7fb28dc0f1490207ab9321673bf5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/agent-desktop/references/commands-observation.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c31aec6f51dacfc14ff68dc04533a8dcf3ed5edb3f935d90e453f471894b936
-- kind: project-relative
-  target: codex
-  value: .agents/skills/agent-desktop/references/commands-system.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:673c931a285b360c1deb669983e87ca8571ee8520f48c81f00d49f711e0e95ac
-- kind: project-relative
-  target: codex
-  value: .agents/skills/agent-desktop/references/workflows.md
-  runtime: null
-  scope: user
-  owners:
-  - vercel-labs/agent-desktop/skills/agent-desktop
-  active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:9c5a93361f992d73eff50e9ec99bb895424ababd57d3f6742ff71e73734c1af1
+  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare
@@ -3559,7 +3394,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:266cffb76183365f15ebecba2e30f190fcde3d565af716d0027f162f75d5917d
+  content_hash: sha256:7d533f6333c790e4ecb3f41426139f6ec5e11388694a65ddfae50315d675bd94
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/SKILL.md
@@ -3568,7 +3403,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:ed7da51f06843e37dd447b5f88077fba9d7a4b408f1c3c3ee87c92ca44c64649
+  content_hash: sha256:d02d1da07a77c1e643dbd56a4c691e67bfffa98563a06109a90d386ad6eafaab
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/authentication-profiles-skills.md
@@ -3577,7 +3412,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:9b73b65e98c44e9d1a305788f93a59596f93f77fe693c2677b2244f6338e1bb1
+  content_hash: sha256:c0510e6a952c4ed9d40ba25d26723d96fa09c696a93e03620a21bf1bc814ce17
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/comments.md
@@ -3586,7 +3421,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:c9ec0a5c5bf64fb544bcfc41c3ed9eafc112d6767a225a7c77c2c7f556548e7c
+  content_hash: sha256:489876c9a784ea413fa28550c89bde79e98157cf33c86dc0a4b30081b2be703b
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/local-write-recovery.md
@@ -3604,7 +3439,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6ac1ae8c3c9f793fac7ec07b72ee2248aae634352be85728642b026c36dff0ba
+  content_hash: sha256:2fd60c0f2e85f08967412641eb59aa0fcfe8973324eb24cd84414180593dba26
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/preview.md
@@ -3613,7 +3448,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:823bdbfc4f0096172a18e6132f698a221db419a6391e9f4f65935953191a1b25
+  content_hash: sha256:1deaba0cf70e0939ee1e483c3e0e52278cc949c0c8d7bb4510c288dfeec4a915
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/rest-api-only.md
@@ -3622,7 +3457,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:6df19ad0ec19dfcf24032752da9e22c58660f42b77380709300b799ab6bde67e
+  content_hash: sha256:6bd2feafe671ad5f7f297830a44b8f391083e04c8bd7bda38c47f7799a2aeb0c
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/static-sites.md
@@ -3631,7 +3466,7 @@ deployments:
   owners:
   - artifactshare/artifactshare/packages/cli/skills/artifactshare
   active_owner: artifactshare/artifactshare/packages/cli/skills/artifactshare
-  content_hash: sha256:86eee31301e7ae12696974783f40118dd35aff934fb1d50eedfe5c321aff9da1
+  content_hash: sha256:a644245128f1aabbb9dd11152ac90065d123b44cf0260f6b8416160d9c63aebd
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare/references/upload-path-safety.md
@@ -4216,7 +4051,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza-interactive
   active_owner: microsoft/waza/skills/waza-interactive
-  content_hash: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+  content_hash: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
 - kind: project-relative
   target: codex
   value: .agents/skills/waza-interactive/tests/eval.yaml
@@ -4243,7 +4078,7 @@ deployments:
   owners:
   - microsoft/waza/skills/waza
   active_owner: microsoft/waza/skills/waza
-  content_hash: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+  content_hash: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu
@@ -4270,7 +4105,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:ba1d3b97c8be72197657aed989f72e470cbd51e2165003a402770ba341ede44b
+  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/UNICODE-LICENSE.txt
@@ -4594,7 +4429,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:075cc96b57c92f22524a99a5a86029dd6f92929779a35a88506785aff0a60405
+  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_check.py
@@ -4603,7 +4438,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:adea9fe223c4f022d23ed523016f21763239bc9db351430520b376cb645347ce
+  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_diff.py
@@ -4612,7 +4447,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:3f837c1022d8c3697240276158a0999ec8637c159772e9e1a879b6ce94028d19
+  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_hook.py
@@ -4621,7 +4456,7 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:c5cf0a3ce95038f87196cbb860f48e68cdf5a86693d529a73239fb42fbf59a7f
+  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
 - kind: project-relative
   target: codex
   value: .agents/skills/yomiyasu/scripts/yomiyasu_lint.py
@@ -4630,4 +4465,4 @@ deployments:
   owners:
   - nanaism/yomiyasu/skills/yomiyasu
   active_owner: nanaism/yomiyasu/skills/yomiyasu
-  content_hash: sha256:02b2c69969dcc7cb6e368f19ff617a8603b50b0a387d9ebc96796d4def5ecec9
+  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53

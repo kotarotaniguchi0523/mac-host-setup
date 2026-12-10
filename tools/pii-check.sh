@@ -17,7 +17,8 @@ cd "$repo" || exit 4
 patterns="$(mktemp)"
 trap 'rm -f "$patterns"' EXIT
 {
-  [[ -n "${USER:-}" ]] && echo "$USER"
+  # GitHub-hosted runners use USER=runner, which matches GitHub Actions `${{ runner.* }}` expressions.
+  [[ -n "${USER:-}" && "${USER}" != "runner" ]] && echo "$USER"
   git config --global user.email 2>/dev/null
   [[ -f .agent/pii-patterns.txt ]] && grep -vE '^(#|$)' .agent/pii-patterns.txt
 } | grep -v '^$' > "$patterns"
@@ -35,9 +36,9 @@ report() { # <message> <grep output>
 not_self() { grep -v '^tools/pii-check.sh:' || true; }
 [[ -s "$patterns" ]] && report "found a personal value" "$(grep -nHIF -f "$patterns" -- "${files[@]}" 2>/dev/null | not_self)"
 if [[ -n "$gh_user" ]]; then
-  # Public self-owned tool dependencies (e.g. packslip:github.com/<user>/sbxray) are allowed.
+  # Public self-owned tool dependencies and cross-repo gh-aw allowlists are allowed.
   report "found a personal value" \
-    "$(grep -nHIF -- "$gh_user" "${files[@]}" 2>/dev/null | not_self | grep -vF "github.com/${gh_user}/sbxray")"
+    "$(grep -nHIF -- "$gh_user" "${files[@]}" 2>/dev/null | not_self | grep -vE "(github\.com/${gh_user}/sbxray|${gh_user}/(mac-host-setup|win-host-setup|sbx-setup)|^\.github/workflows/ci-healer\.md:[0-9]+:    required-author: ${gh_user}$)")"
 fi
 report "found a macOS home path" \
   "$(grep -nHIE -- '/Users/[A-Za-z0-9._-]+/' "${files[@]}" 2>/dev/null | not_self | grep -vE '/Users/(Shared|runner)/')"
