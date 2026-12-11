@@ -15,7 +15,7 @@ pnpm                          = "12.28.0"
 # The plain (not stealth / no-render) build, chosen per platform.
 "github:h4ckf0r0day/obscura"  = { version = "v0.2.8", platforms = { macos-arm64 = { asset_pattern = "obscura-aarch64-macos.tar.gz" }, linux-x64 = { asset_pattern = "obscura-x86_64-linux.tar.gz" } } }
 "aqua:k1LoW/mo"               = "1.8.2"
-"github:microsoft/waza"       = "v0.42.3"
+"github:microsoft/waza"       = "v0.42.4"
 "aqua:microsoft/tgrep"        = "1.3.0"
 "github:init-co-jp/diff-tour" = "v0.7.0"
 # ax: not in nixpkgs. github backend verifies the published checksums.txt (ubi: had none).
