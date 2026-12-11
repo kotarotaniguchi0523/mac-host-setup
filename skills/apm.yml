@@ -36,7 +36,7 @@ dependencies:
     - mizchi/explainer/skills/explainer-book#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     - mizchi/explainer/skills/first-reader#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     # Official Waza skills (Skill evaluation CLI operation / interaction)
-    - microsoft/waza/skills/waza#06377349c31c24f57139887308a288158eb309c9 # v0.42.3
+    - microsoft/waza/skills/waza#7088089858b072cf6971e87c72bc6ca1ab641d17 # v0.42.4
     - microsoft/waza/skills/waza-interactive#06377349c31c24f57139887308a288158eb309c9 # v0.42.3
 
 devDependencies:
