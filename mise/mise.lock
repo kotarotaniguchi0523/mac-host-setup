@@ -82,20 +82,20 @@ url = "https://github.com/init-co-jp/diff-tour/releases/download/v0.7.0/diff-tou
 url_api = "https://api.github.com/repos/init-co-jp/diff-tour/releases/assets/761645754"
 
 [[tools."github:microsoft/waza"]]
-version = "0.42.3"
+version = "0.42.4"
 backend = "github:microsoft/waza"
-specifiers = ["v0.42.3"]
+specifiers = ["v0.42.4"]
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:3b9b4bbd954654162a049f02061350626ef03824b9b6eba134f0ab5433081938"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.3/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/847989276"
+checksum = "sha256:ef09988015bd369a0cac8e12d15deb1a2c2109700b07b6e89513338a2c911e40"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.4/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/852398687"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:59c5af59b2e10285df96b845293bf88e939db7755cdb3b01532de95973be4edb"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.3/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/847989239"
+checksum = "sha256:da4d84b23f05faa33d9b9b8a921c2794ba813a9a40097512f38c93a25b2707ad"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.4/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/852398565"
 provenance = "github-attestations"
 
 [[tools."github:yusukebe/ax"]]
