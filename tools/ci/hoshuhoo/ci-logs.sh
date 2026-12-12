@@ -1,0 +1,80 @@
+#!/bin/bash
+# Prefetch failed CI job logs for ci-healer before the agent starts.
+#
+# gh-aw gives Actions job logs the lowest integrity ("none"), so the agent's
+# GitHub MCP tools cannot read them under min-integrity: approved. This step
+# reads them on the host instead, but only from runs the workflow already
+# trusts: same-repository runs started by the owner or a trusted bot, the
+# same rule as ci-healer's `if:` and repair-target.js. Fork runs and other
+# authors are skipped, so their logs never reach the agent.
+#
+# Env: GH_TOKEN (read-only Actions token), OWNER, REPOS (space separated),
+#      TRIGGER_REPO and TRIGGER_RUN_ID (workflow_run only), OUT.
+set -euo pipefail
+
+max_jobs=12
+since=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
+
+# The newest completed run per workflow and branch, kept only if it failed
+# and was started and re-run by a trusted actor. gh-aw's own agentic
+# workflows (*.lock.yml) are not CI and are skipped.
+trusted_failures='
+  [.workflow_runs[] | select(.status == "completed")]
+  | group_by([.workflow_id, .head_branch]) | map(max_by(.run_number)) | .[]
+  | select(.conclusion == "failure")
+  | select(.path | endswith(".lock.yml") | not)
+  | select(.head_repository.full_name == $repo)
+  | select(.event | IN("push", "pull_request", "workflow_dispatch", "schedule"))
+  | select(.actor.login == $owner or (.actor.login | IN("renovate[bot]", "dependabot[bot]", "github-actions[bot]", "hoshuhoo[bot]")))
+  | select(.triggering_actor.login == $owner or .triggering_actor.login == .actor.login)
+  | .id'
+
+runs() {
+  if [ -n "${TRIGGER_RUN_ID:-}" ]; then
+    [ "$1" = "$TRIGGER_REPO" ] || return 0
+    gh api "repos/$1/actions/runs/$TRIGGER_RUN_ID" | jq '{workflow_runs: [.]}'
+  else
+    gh api "repos/$1/actions/runs?created=%3E%3D$since&per_page=100"
+  fi | jq --arg repo "$1" --arg owner "$OWNER" "$trusted_failures"
+}
+
+failed_jobs() {
+  gh api "repos/$1/actions/runs/$2/jobs?filter=latest&per_page=100" |
+    jq -r '.jobs[] | select(.conclusion == "failure") | "\(.id)\t\(.name)"'
+}
+
+# The lines around the first error, plus the end of the log, without
+# timestamps or colour codes.
+job_log() {
+  gh api "repos/$1/actions/jobs/$2/logs" |
+    sed -E 's/^\xEF\xBB\xBF//; s/^[0-9T:.-]+Z //; s/\x1b\[[0-9;]*m//g' |
+    awk '{ line[NR] = $0 } /##\[error\]/ && !first { first = NR }
+      END {
+        from = first ? first - 150 : NR - 300; if (from < 1) from = 1
+        to = first ? first + 50 : NR; if (to > NR) to = NR
+        for (i = from; i <= to; i++) print line[i]
+        if (to < NR - 100) print "[...]"
+        for (i = (to < NR - 100 ? NR - 100 : to + 1); i <= NR; i++) print line[i]
+      }'
+}
+
+main() {
+  local repo run job name file count=0
+  mkdir -p "$OUT"
+  : >"$OUT/index.md"
+  for repo in $REPOS; do
+    repo="$OWNER/$repo"
+    for run in $(runs "$repo"); do
+      while IFS=$'\t' read -r job name; do
+        [ "$count" -lt "$max_jobs" ] || break 3
+        file="$OUT/${repo#*/}-$run-$job.log"
+        job_log "$repo" "$job" >"$file" || { rm -f "$file"; continue; }
+        printf -- '- %s run %s job "%s": %s\n' "$repo" "$run" "$name" "${file##*/}" >>"$OUT/index.md"
+        count=$((count + 1))
+      done < <(failed_jobs "$repo" "$run")
+    done
+  done
+  echo "Prefetched $count failed job log(s) into $OUT"
+}
+
+main
