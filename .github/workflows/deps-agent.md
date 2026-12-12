@@ -1,6 +1,6 @@
 ---
 name: Deps & Security Audit Agent (Neon)
-description: Daily and on-demand (/deps-agent) cross-repo dependency audit, update, and Dependabot security remediation agent using Agy (Gemini 4 Neon) with MCP Gateway (Context7 + Exa).
+description: Daily and on-demand (/deps-agent) cross-repo dependency audit, update, and Dependabot security remediation agent using Copilot CLI (BYOK Gemini 4 Neon) with MCP Gateway (Context7 + Exa).
 
 on:
   schedule: daily around 21:30
@@ -32,8 +32,13 @@ checkout:
     path: ./repos/sbx-setup
 
 engine:
-  id: agy
-  model: gemini-4-neon-medium
+  id: copilot
+  model: gemini-4-neon
+  env:
+    COPILOT_PROVIDER_TYPE: openai
+    COPILOT_PROVIDER_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
+    COPILOT_PROVIDER_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    COPILOT_MODEL: gemini-4-neon
 
 network:
   allowed:
