@@ -14,7 +14,9 @@ def wire_credentials(yaml):
     # Preserve gh-aw's comments, quoting, manifest and frontmatter hash. Fail
     # closed if a compiler change moves a credential to a different job.
     jobs = re.split(r"(?=^  [\w-]+:\n    name: )", yaml, flags=re.MULTILINE)
-    expected = {"activation", "agent", "detection"}
+    # Copilot BYOK reads the key only where it calls Gemini (agent, detection);
+    # activation has no Gemini secret check, unlike the agy engine.
+    expected = {"agent", "detection"}
     wired = set()
     script = Path(__file__).with_name("gemini-key.js").read_text()
     action = re.search(r"uses: (actions/github-script@[a-f0-9]{40} # v[\d.]+)", yaml)[1]
