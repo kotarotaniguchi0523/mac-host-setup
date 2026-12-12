@@ -61,7 +61,7 @@
     # --- AI agents
     pi-coding-agent
     agent-browser
-    codex
+    (if lib.versionOlder codex.version "0.177.3" then callPackage ../pkgs/codex-bin.nix { } else codex)
     # Antigravity CLI (`agy`, unfree: Google's tarball pinned by hash). T3 Code's Antigravity provider
     # runs `agy acp` (>= 1.5.0) found on PATH when its Binary path is blank; T3's own managed runtime
     # (self-updating, outside these declarations) is not installed (AUDIT.md).
