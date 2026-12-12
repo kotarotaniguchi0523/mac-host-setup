@@ -867,8 +867,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop
   host: github.com
-  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
-  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_commit: e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29
+  resolved_ref: e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29
   version: unknown
   virtual_path: skills/agent-desktop
   is_virtual: true
@@ -885,12 +885,12 @@ dependencies:
   - .gemini/config/skills/agent-desktop/SKILL.md
   deployed_file_hashes:
     .agents/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+    .agents/skills/agent-desktop/SKILL.md: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
     .claude/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .claude/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+    .claude/skills/agent-desktop/SKILL.md: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
     .gemini/config/skills/agent-desktop/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .gemini/config/skills/agent-desktop/SKILL.md: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
-  content_hash: sha256:f565aa18ff425f4a50eeb2ba2b4f4ef9b7eb94020c3dc4044d7cbf5304119477
+    .gemini/config/skills/agent-desktop/SKILL.md: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
+  content_hash: sha256:bd1fc85914121ca6934c7b7aab1fc567d2d7cc9ebb7d718eb7e879297f76f101
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -898,8 +898,8 @@ dependencies:
 - repo_url: vercel-labs/agent-desktop
   name: agent-desktop-macos
   host: github.com
-  resolved_commit: 43d839c169979447d3f2773193fc99e41ee7fcde
-  resolved_ref: 43d839c169979447d3f2773193fc99e41ee7fcde
+  resolved_commit: e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29
+  resolved_ref: e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29
   version: unknown
   virtual_path: skills/agent-desktop-macos
   is_virtual: true
@@ -916,12 +916,12 @@ dependencies:
   - .gemini/config/skills/agent-desktop-macos/SKILL.md
   deployed_file_hashes:
     .agents/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+    .agents/skills/agent-desktop-macos/SKILL.md: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
     .claude/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .claude/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+    .claude/skills/agent-desktop-macos/SKILL.md: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
     .gemini/config/skills/agent-desktop-macos/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .gemini/config/skills/agent-desktop-macos/SKILL.md: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
-  content_hash: sha256:45d9ac3a2ce8b5d1a1082b132d12675b9dfeb524c14a7680cabed982aa89c171
+    .gemini/config/skills/agent-desktop-macos/SKILL.md: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
+  content_hash: sha256:f8f2ce1ef62322e87dc4df97aefa2a6cc3aa1de3b6d9e8411a566db54d4e3896
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -1018,7 +1018,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+  content_hash: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/agent-desktop/LICENSE
@@ -1036,7 +1036,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+  content_hash: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
 - kind: project-relative
   target: antigravity
   value: .gemini/config/skills/artifactshare
@@ -2188,7 +2188,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+  content_hash: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
 - kind: project-relative
   target: claude
   value: .claude/skills/agent-desktop/LICENSE
@@ -2206,7 +2206,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+  content_hash: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
 - kind: project-relative
   target: claude
   value: .claude/skills/artifactshare
@@ -3358,7 +3358,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop-macos
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop-macos
-  content_hash: sha256:563713e0642d24f10b56c4fd5f436195e84abe4665ba1802a121690ea4127a90
+  content_hash: sha256:8ccf03a52414eb259cb8dee412ae4f61d7fc6aaebfed48c87f4e3ee652567dca
 - kind: project-relative
   target: codex
   value: .agents/skills/agent-desktop/LICENSE
@@ -3376,7 +3376,7 @@ deployments:
   owners:
   - vercel-labs/agent-desktop/skills/agent-desktop
   active_owner: vercel-labs/agent-desktop/skills/agent-desktop
-  content_hash: sha256:6cf3f03c0525ce24757baa742eebf5a3b69b370ffa49a28041ae0bd993faba4a
+  content_hash: sha256:845cbc6d6bb1b0f9cd2a8bf6ada7e8367d0364dab684101cf420ec902c8f9f91
 - kind: project-relative
   target: codex
   value: .agents/skills/artifactshare
