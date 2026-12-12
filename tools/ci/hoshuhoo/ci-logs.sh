@@ -44,9 +44,12 @@ failed_jobs() {
 }
 
 # The lines around the first error, plus the end of the log, without
-# timestamps or colour codes.
+# timestamps or colour codes. Fetched with curl: newer gh refuses to print a
+# response that holds terminal escape sequences, and job logs always do.
+# curl drops the Authorization header on the redirect to blob storage.
 job_log() {
-  gh api "repos/$1/actions/jobs/$2/logs" |
+  curl -fsSL --retry 2 -H @<(printf 'Authorization: Bearer %s\n' "$GH_TOKEN") \
+    "https://api.github.com/repos/$1/actions/jobs/$2/logs" |
     sed -E 's/^\xEF\xBB\xBF//; s/^[0-9T:.-]+Z //; s/\x1b\[[0-9;]*m//g' |
     awk '{ line[NR] = $0 } /##\[error\]/ && !first { first = NR }
       END {
@@ -68,7 +71,11 @@ main() {
       while IFS=$'\t' read -r job name; do
         [ "$count" -lt "$max_jobs" ] || break 3
         file="$OUT/${repo#*/}-$run-$job.log"
-        job_log "$repo" "$job" >"$file" || { rm -f "$file"; continue; }
+        if ! job_log "$repo" "$job" >"$file"; then
+          echo "::warning::could not fetch the log of $repo job $job" >&2
+          rm -f "$file"
+          continue
+        fi
         printf -- '- %s run %s job "%s": %s\n' "$repo" "$run" "$name" "${file##*/}" >>"$OUT/index.md"
         count=$((count + 1))
       done < <(failed_jobs "$repo" "$run")
