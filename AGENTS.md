@@ -144,6 +144,10 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   push は `tools/ci/push-branch.sh`（App 名義でコミット）。`GITHUB_TOKEN` は読み取りと API のレート制限回避にだけ使う。
 - **HoshuHoo の gh-aw ワークフローは `engine: agy` を使わない。** gh-aw v1.4.8 が入れられる Agy CLI は 1.3.x だけで、
   その版は Gemini 4 Neon を知らず、エージェントが起動直後に落ちた（#51 / #53）。Neon は Copilot CLI の BYOK（Gemini の OpenAI 互換エンドポイント）で使う。脅威検出と同じ設定。
+- **gh-aw は Actions のジョブログを常に最低の信頼度（`none`）に置く。** `min-integrity: approved` のエージェントは `get_job_logs` を読めず、
+  ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
+  ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、
+  `/tmp/gh-aw/agent/ci-logs/` に置く。そのステップの `gh` が絞られないよう `integrity-proxy: false` にしている（エージェントの信頼度は変わらない）。
 - 公開されている鍵の指紋などが betterleaks に検出されたら、意味の分かる変数名にして `# gitleaks:allow` を付ける。
 - pii チェックは CI では `$USER`（CI の実行ユーザー名）も個人情報として探す。その名前と同じ英単語をコメントや文書に書くと CI だけで落ちる。
   push 前に `USER=<CI のユーザー名> tools/pii-check.sh <files>` で確かめる（CI のユーザー名は GitHub ホストランナーの既定値）。
