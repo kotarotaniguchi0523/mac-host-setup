@@ -12,7 +12,8 @@
 #      TRIGGER_REPO and TRIGGER_RUN_ID (workflow_run only), OUT.
 set -euo pipefail
 
-max_jobs=12
+# Per repository, so one repository's failures can't use up the others' share.
+max_jobs_per_repo=4
 since=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
 
 # The newest completed run per workflow and branch, kept only if it failed
@@ -62,14 +63,19 @@ job_log() {
 }
 
 main() {
-  local repo run job name file count=0
+  local repo run job name file taken total=0
   mkdir -p "$OUT"
   : >"$OUT/index.md"
   for repo in $REPOS; do
     repo="$OWNER/$repo"
+    taken=0
     for run in $(runs "$repo"); do
       while IFS=$'\t' read -r job name; do
-        [ "$count" -lt "$max_jobs" ] || break 3
+        if [ "$taken" -ge "$max_jobs_per_repo" ]; then
+          printf -- '- %s run %s job "%s": not fetched (limit of %s logs per repository)\n' \
+            "$repo" "$run" "$name" "$max_jobs_per_repo" >>"$OUT/index.md"
+          continue
+        fi
         file="$OUT/${repo#*/}-$run-$job.log"
         if ! job_log "$repo" "$job" >"$file"; then
           echo "::warning::could not fetch the log of $repo job $job" >&2
@@ -77,11 +83,13 @@ main() {
           continue
         fi
         printf -- '- %s run %s job "%s": %s\n' "$repo" "$run" "$name" "${file##*/}" >>"$OUT/index.md"
-        count=$((count + 1))
+        taken=$((taken + 1))
       done < <(failed_jobs "$repo" "$run")
     done
+    echo "$repo: $taken failed job log(s)"
+    total=$((total + taken))
   done
-  echo "Prefetched $count failed job log(s) into $OUT"
+  echo "Prefetched $total failed job log(s) into $OUT"
 }
 
 main
