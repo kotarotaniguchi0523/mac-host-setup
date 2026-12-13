@@ -37,32 +37,32 @@ url = "https://github.com/microsoft/tgrep/releases/download/v1.3.0/tgrep-v1.3.0-
 url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/820415283"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.8"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.8"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura".options]
 asset_pattern = "obscura-x86_64-linux.tar.gz"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-x64"]
-checksum = "sha256:f651a7f478affbc386d2b1a64b8583893b7d81760fb00de7b1ce75a7f8c244ec"
+checksum = "sha256:c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.8/obscura-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/813905677"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465734"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.8"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.8"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura".options]
 asset_pattern = "obscura-aarch64-macos.tar.gz"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.macos-arm64"]
-checksum = "sha256:399c1359e164a15818af3fc7b4d6831b2ad1ee9b43151e60f30881db96b03736"
+checksum = "sha256:4b3dbc9326c935954c6e7f7f119d5e0919b7e9c8647e713f415b87bd036813ca"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.8/obscura-aarch64-macos.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/813905715"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465714"
 
 [[tools."github:init-co-jp/diff-tour"]]
 version = "0.7.0"
