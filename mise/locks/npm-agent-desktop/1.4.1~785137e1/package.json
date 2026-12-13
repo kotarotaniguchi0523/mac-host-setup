@@ -7,6 +7,6 @@
     }
   },
   "dependencies": {
-    "agent-desktop": "1.4.0"
+    "agent-desktop": "1.4.1"
   }
 }

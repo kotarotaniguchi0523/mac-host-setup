@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       agent-desktop:
-        specifier: 1.4.0
-        version: 1.4.0
+        specifier: 1.4.1
+        version: 1.4.1
 
 packages:
 
-  agent-desktop@1.4.0:
-    resolution: {integrity: sha512-Etg1Djy8Ii+oSebkFtuGPi4IQpgpuI/KJYffl/un4pMJVo79NqEZ+wIzYudQGHyzUjLfzkSUbl/LSnbQpmYKlg==}
+  agent-desktop@1.4.1:
+    resolution: {integrity: sha512-LgqsrBxJlaSb7cFoBL1O5zKJLeCCUJ9h7geFGKCAAAlSKINBwvHy41aZGlTLJiKB2D9igg1T3PbbKt/TPa7Yaw==}
     engines: {node: '>=18'}
     cpu: [arm64, x64]
     os: [darwin, win32, linux]
@@ -23,4 +23,4 @@ packages:
 
 snapshots:
 
-  agent-desktop@1.4.0: {}
+  agent-desktop@1.4.1: {}

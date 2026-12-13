@@ -129,10 +129,10 @@ checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
 
 [[tools."npm:agent-desktop"]]
-version = "1.4.0"
-aube = { path = "locks/npm-agent-desktop/1.4.0~785137e1", digest = "sha256:d83efa654d2653fef89c397beaa3bd56bad30793827ee2079cec02cad84304ad" }
+version = "1.4.1"
+aube = { path = "locks/npm-agent-desktop/1.4.1~785137e1", digest = "sha256:a57d33c0cb52abc43c671121c3699788e659dee21bec3fe29767b0b6b6263162" }
 backend = "npm:agent-desktop"
-specifiers = ["1.4.0"]
+specifiers = ["1.4.1"]
 
 [tools."npm:agent-desktop".options]
 allow_builds = '["agent-desktop"]'

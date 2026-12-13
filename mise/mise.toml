@@ -24,7 +24,7 @@ pnpm                          = "12.28.0"
 "npm:t3"                      = "0.1.15"
 # agent-desktop: Vercel Labs desktop automation CLI (darwin / win32 / linux). Not in nixpkgs.
 # npm SLSA provenance; the postinstall links the bundled native binary, so allow only its build.
-"npm:agent-desktop"           = { version = "1.4.0", allow_builds = ["agent-desktop"] }
+"npm:agent-desktop"           = { version = "1.4.1", allow_builds = ["agent-desktop"] }
 "npm:secretlint"              = "14.1.0"
 # sbxray: Docker Sandboxes sbxenv.yaml analyzer. Not in nixpkgs. packslip verifies Sigstore OIDC
 # provenance (release.yml + repository ID) and sha256. macOS / Windows only (no linux-x64 asset).

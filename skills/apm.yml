@@ -18,8 +18,8 @@ dependencies:
     - vercel-labs/agent-browser/skills/agent-browser#f0a98351ec920bd826b22c98dacf8414f04b9832 # v0.45.0
     # Desktop automation (agent-desktop). Same version as the CLI in mise/mise.toml. The CLI also
     # embeds these (`agent-desktop skills get`); declared here so the agent sees them as Skills.
-    - vercel-labs/agent-desktop/skills/agent-desktop#43d839c169979447d3f2773193fc99e41ee7fcde # v1.4.0
-    - vercel-labs/agent-desktop/skills/agent-desktop-macos#43d839c169979447d3f2773193fc99e41ee7fcde # v1.4.0
+    - vercel-labs/agent-desktop/skills/agent-desktop#e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29 # v1.4.1
+    - vercel-labs/agent-desktop/skills/agent-desktop-macos#e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29 # v1.4.1
     - yusukebe/ax#0ddd8a748ae2401ae344f536f6e8dded890fcdbf # v0.1.25
     # Artifact Share CLI skill (sharing / previewing generated artifacts)
     - artifactshare/artifactshare/packages/cli/skills/artifactshare#e74d2d247e96897c2571d6e9f288e7b6658a47e4 # cli-v0.24.1
