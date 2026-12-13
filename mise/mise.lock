@@ -37,32 +37,32 @@ url = "https://github.com/microsoft/tgrep/releases/download/v1.3.0/tgrep-v1.3.0-
 url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/820415283"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.8"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.8"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura".options]
 asset_pattern = "obscura-x86_64-linux.tar.gz"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.linux-x64"]
-checksum = "sha256:f651a7f478affbc386d2b1a64b8583893b7d81760fb00de7b1ce75a7f8c244ec"
+checksum = "sha256:c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.8/obscura-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/813905677"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465734"
 
 [[tools."github:h4ckf0r0day/obscura"]]
-version = "0.2.8"
+version = "0.2.9"
 backend = "github:h4ckf0r0day/obscura"
-specifiers = ["v0.2.8"]
+specifiers = ["v0.2.9"]
 
 [tools."github:h4ckf0r0day/obscura".options]
 asset_pattern = "obscura-aarch64-macos.tar.gz"
 
 [tools."github:h4ckf0r0day/obscura"."platforms.macos-arm64"]
-checksum = "sha256:399c1359e164a15818af3fc7b4d6831b2ad1ee9b43151e60f30881db96b03736"
+checksum = "sha256:4b3dbc9326c935954c6e7f7f119d5e0919b7e9c8647e713f415b87bd036813ca"
 checksum_source = "mise-versions"
-url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.8/obscura-aarch64-macos.tar.gz"
-url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/813905715"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.9/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/860465714"
 
 [[tools."github:init-co-jp/diff-tour"]]
 version = "0.7.0"
@@ -82,20 +82,20 @@ url = "https://github.com/init-co-jp/diff-tour/releases/download/v0.7.0/diff-tou
 url_api = "https://api.github.com/repos/init-co-jp/diff-tour/releases/assets/761645754"
 
 [[tools."github:microsoft/waza"]]
-version = "0.42.4"
+version = "0.42.5"
 backend = "github:microsoft/waza"
-specifiers = ["v0.42.4"]
+specifiers = ["v0.42.5"]
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:ef09988015bd369a0cac8e12d15deb1a2c2109700b07b6e89513338a2c911e40"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.4/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/852398687"
+checksum = "sha256:4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784935"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:da4d84b23f05faa33d9b9b8a921c2794ba813a9a40097512f38c93a25b2707ad"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.4/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/852398565"
+checksum = "sha256:05e304ebcb5d345c4734f806ab0b6aac23103df334d410ca38140abd6703d401"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784741"
 provenance = "github-attestations"
 
 [[tools."github:yusukebe/ax"]]
@@ -167,18 +167,18 @@ signer = "sigstore-oidc:https://github.com/kotarotaniguchi0523/sbxray/.github/wo
 repository_ids = { repository = "1465001786" }
 
 [[tools.pnpm]]
-version = "12.28.0"
+version = "12.29.0"
 backend = "aqua:pnpm/pnpm"
-specifiers = ["12.28.0"]
+specifiers = ["12.29.0"]
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:1ff4db79e0b3d029189e7c1ae8e23e7de1ea0136f180e7e87fcbb283af1e0ee4"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.28.0/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/847341906"
+checksum = "sha256:a53b536f534d100d1b1d7e7409495910bd52b2014a73156ae1dd463db8b61eaf"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795063"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-arm64"]
-checksum = "sha256:225ea13d30ad851f9a73ef71afb5b99e23516d6ec53ba53f1766d370ef0f3e1c"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.28.0/pnpm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/847341901"
+checksum = "sha256:4718bb2908ac21ceab16abc4d9d075d9ef4c4998982e95b334846f9386381a52"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795071"
 provenance = "github-attestations"
