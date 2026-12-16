@@ -143,7 +143,14 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   必須チェックが揃わず自動マージが止まった（flake.lock の PR が 2 日放置された）。App のトークンならこの承認は不要。
   push は `tools/ci/push-branch.sh`（App 名義でコミット）。`GITHUB_TOKEN` は読み取りと API のレート制限回避にだけ使う。
 - **HoshuHoo の gh-aw ワークフローは `engine: agy` を使わない。** gh-aw v1.4.8 が入れられる Agy CLI は 1.3.x だけで、
-  その版は Gemini 4 Neon を知らず、エージェントが起動直後に落ちた（#51 / #53）。Neon は Copilot CLI の BYOK（Gemini の OpenAI 互換エンドポイント）で使う。脅威検出と同じ設定。
+  その版は Gemini 4 Neon を知らず、エージェントが起動直後に落ちた（#51 / #53）。エージェントは `engine: pi`（Pi 1.6.1 のモデル一覧に
+  `google/gemini-4-neon` がある）、脅威検出は Copilot CLI の BYOK（Gemini の OpenAI 互換エンドポイント）で使う。
+- **HoshuHoo の Pi は Freehand（Microsoft Research）の方式で動かす。** 拡張 `.github/workflows/pi-freehand/freehand.ts` が
+  システムプロンプトを差し替え、Pi のファイル系ツールを外し（残るのは bash・codemode・tool_search。MCP は
+  `engine.config` の `mcp.exposure: codemode` で codemode のスクリプトからだけ呼ぶ）、モデルが編集できる文脈（`/tmp/gh-aw/agent/freehand/transcript.json`）と
+  毎ターンのメーターを足す。拡張はエージェントのサンドボックスの中で読み込まれるので、エージェントの App トークンで
+  書き換えられない `.github/workflows/` に置く（npm などの外部パッケージにはしない）。Pi エンジンは activation ジョブでも
+  `GEMINI_API_KEY` の有無を確かめるが、そこへ鍵と OIDC を渡さないよう `compile.py` がその確認ステップを外す。
 - **gh-aw は Actions のジョブログを常に最低の信頼度（`none`）に置く。** `min-integrity: approved` のエージェントは `get_job_logs` を読めず、
   ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
   ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、
