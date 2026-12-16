@@ -152,6 +152,11 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   `actor_id` を owner だけにしていたため、Renovate などの bot が起こした `workflow_run` の ci-healer が鍵を取れず、
   `oidc-auth/login` が 401 で止まった（#73 / #77）。`actor_id` には ci-healer の `if:` で許可している bot（renovate / dependabot /
   github-actions / hoshuhoo）の ID も入れている。ワークフローの起動条件や bot を変えたら Infisical の Claims も合わせる。
+- **OIDC トークンを発行できる gh-aw のジョブ（`id-token: write`）では、リポジトリのスクリプトを直接実行しない。**
+  ci-healer は PR ブランチへ push でき、Renovate などの PR は自動マージされるので、`tools/` のスクリプトは
+  エージェント経由で main を書き換えられうる。`ci-logs.sh` は `compile.py` が lock に埋め込む（`gemini-key.js` と同じ）。
+  lock は `.github/workflows/` にあり、エージェントの App トークン（`workflows` 権限なし）では書き換えられない。
+  `compile.py` は `run: bash tools/...` が lock に残ると失敗する。
 - 公開されている鍵の指紋などが betterleaks に検出されたら、意味の分かる変数名にして `# gitleaks:allow` を付ける。
 - pii チェックは CI では `$USER`（CI の実行ユーザー名）も個人情報として探す。その名前と同じ英単語をコメントや文書に書くと CI だけで落ちる。
   push 前に `USER=<CI のユーザー名> tools/pii-check.sh <files>` で確かめる（CI のユーザー名は GitHub ホストランナーの既定値）。
