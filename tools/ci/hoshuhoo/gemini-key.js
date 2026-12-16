@@ -8,7 +8,13 @@ async function request(path, options) {
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) {
-    throw new Error(`Infisical ${path.split("?")[0]} returned HTTP ${response.status}`);
+    // Infisical's error body names the rejected check (e.g. "OIDC claim not
+    // allowed") and a reqId; it carries no credentials.
+    const body = await response.json().catch(() => ({}));
+    const detail = [body.message, body.reqId && `reqId ${body.reqId}`].filter(Boolean).join(", ");
+    throw new Error(
+      `Infisical ${path.split("?")[0]} returned HTTP ${response.status}${detail ? `: ${detail}` : ""}`,
+    );
   }
   return response.json();
 }
