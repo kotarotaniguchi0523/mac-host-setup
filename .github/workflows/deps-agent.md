@@ -39,6 +39,8 @@ engine:
   id: pi
   model: google/gemini-4-neon
   args: ["--extension", ".github/workflows/pi-freehand/freehand.ts"]
+  # MCP tools (GitHub, safe outputs, Context7, Exa) only from codemode scripts.
+  config: '{"mcp":{"exposure":"codemode"}}'
   # Experimental in gh-aw: the Pi session (with the model's context edits)
   # carries over to the next run of this workflow on the same branch.
   durable:

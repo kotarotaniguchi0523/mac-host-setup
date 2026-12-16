@@ -17,8 +17,10 @@
 //   WITHOUT WARRANTY OF ANY KIND.
 //
 // Where this differs from Freehand, on purpose:
-// - The workflow's MCP tools (safe outputs, GitHub, docs) stay; only Pi's file
-//   tools are removed. gh-aw's own instructions (--append-system-prompt) stay.
+// - Besides bash the model has Pi's codemode: the workflow's MCP tools (safe
+//   outputs, GitHub, Context7, Exa) are reached only from codemode scripts
+//   (engine.config mcp.exposure "codemode"). Pi's file tools are removed.
+//   gh-aw's own instructions (--append-system-prompt) stay.
 // - The model can shorten or drop its own messages and tool results, never the
 //   instructions it was given (user and system messages) and never add new
 //   messages. Edits are stored as Pi `context_edit` entries, so they carry over
@@ -38,7 +40,7 @@ const EDITABLE = new Set(["assistant", "toolResult"]);
 
 const PROMPT = `You are a coding agent. You run inside a minimal framework: one loop that sends this conversation to you, executes the tools you call, and appends their results. Nothing else is decided for you. How you approach the task, how you use your context, and so on are all yours to manage. We do not restrict how you complete the task; your goal is to complete it as efficiently and accurately as possible, giving it your best effort.
 
-Tools: bash, and the tools the workflow instructions below describe.
+Tools: bash, and codemode for everything else. The tools the workflow instructions below name (safe outputs, GitHub, Context7, Exa) are MCP tools you call from codemode scripts: find them with searchTools() and call them as tools.<name>(...).
 
 Your editable context is stored in ${TRANSCRIPT}. The framework writes it before every turn. Each entry has an "id", a "role" and its "text"; entries with "editable": false are instructions and cannot be changed. You can shorten the "text" of an editable entry or remove the entry; if the file changes, your version is what gets sent next. Removing an assistant entry also removes its tool results. Good context management should reduce overhead and remove irrelevant information from the context so you can stay more focused and do better work. Earlier runs of this workflow may already be in your context.
 
@@ -174,6 +176,8 @@ export default function freehand(pi: ExtensionAPI) {
 	});
 
 	pi.on("tool_result", async (event, ctx) => {
+		// Calls made inside a codemode script return to the script, not the model.
+		if (event.parentToolCallId) return;
 		const usage = ctx.getContextUsage();
 		const size = usage?.tokens != null ? `${k(usage.tokens)}/${k(usage.contextWindow)}` : "?";
 		const share = input ? ` (${Math.round((cached / input) * 100)}% cached)` : "";

@@ -146,7 +146,8 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   その版は Gemini 4 Neon を知らず、エージェントが起動直後に落ちた（#51 / #53）。エージェントは `engine: pi`（Pi 1.6.1 のモデル一覧に
   `google/gemini-4-neon` がある）、脅威検出は Copilot CLI の BYOK（Gemini の OpenAI 互換エンドポイント）で使う。
 - **HoshuHoo の Pi は Freehand（Microsoft Research）の方式で動かす。** 拡張 `.github/workflows/pi-freehand/freehand.ts` が
-  システムプロンプトを差し替え、Pi のファイル系ツールを外し、モデルが編集できる文脈（`/tmp/gh-aw/agent/freehand/transcript.json`）と
+  システムプロンプトを差し替え、Pi のファイル系ツールを外し（残るのは bash・codemode・tool_search。MCP は
+  `engine.config` の `mcp.exposure: codemode` で codemode のスクリプトからだけ呼ぶ）、モデルが編集できる文脈（`/tmp/gh-aw/agent/freehand/transcript.json`）と
   毎ターンのメーターを足す。拡張はエージェントのサンドボックスの中で読み込まれるので、エージェントの App トークンで
   書き換えられない `.github/workflows/` に置く（npm などの外部パッケージにはしない）。Pi エンジンは activation ジョブでも
   `GEMINI_API_KEY` の有無を確かめるが、そこへ鍵と OIDC を渡さないよう `compile.py` がその確認ステップを外す。
