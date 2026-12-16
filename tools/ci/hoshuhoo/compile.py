@@ -8,14 +8,27 @@ ROOT = Path(__file__).resolve().parents[3]
 WORKFLOWS = ("deps-agent", "ci-healer")
 KEY = "${{ secrets.GEMINI_API_KEY }}"
 OUTPUT = "${{ steps.infisical.outputs.key }}"
+# The Pi engine checks in activation that the key is set. Wiring Infisical there
+# would hand the key and an OIDC token to one more job just for that check, so
+# the step is dropped: the agent job's Infisical step fails closed on its own.
+SECRET_CHECK = (
+    "      - name: Validate GEMINI_API_KEY secret\n"
+    "        id: validate-secret\n"
+    '        run: bash "${RUNNER_TEMP}/gh-aw/actions/validate_multi_secret.sh" GEMINI_API_KEY Pi https://github.github.com/gh-aw/engines/pi/\n'
+    "        env:\n"
+    f"          GEMINI_API_KEY: {KEY}\n"
+)
 
 
 def wire_credentials(yaml):
     # Preserve gh-aw's comments, quoting, manifest and frontmatter hash. Fail
     # closed if a compiler change moves a credential to a different job.
+    if yaml.count(SECRET_CHECK) != 1:
+        raise ValueError("Expected exactly one Gemini secret check in activation")
+    yaml = yaml.replace(SECRET_CHECK, "")
     jobs = re.split(r"(?=^  [\w-]+:\n    name: )", yaml, flags=re.MULTILINE)
-    # Copilot BYOK reads the key only where it calls Gemini (agent, detection);
-    # activation has no Gemini secret check, unlike the agy engine.
+    # The key is read only where Gemini is called: the Pi agent and the
+    # Copilot BYOK threat detector.
     expected = {"agent", "detection"}
     wired = set()
     script = Path(__file__).with_name("gemini-key.js").read_text()

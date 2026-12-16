@@ -1,6 +1,6 @@
 ---
 name: Deps & Security Audit Agent (Neon)
-description: Daily and on-demand (/deps-agent) cross-repo dependency audit, update, and Dependabot security remediation agent using Copilot CLI (BYOK Gemini 4 Neon) with MCP Gateway (Context7 + Exa).
+description: Daily and on-demand (/deps-agent) cross-repo dependency audit, update, and Dependabot security remediation agent using Pi in Freehand mode (Gemini 4 Neon) with MCP Gateway (Context7 + Exa).
 
 on:
   schedule: daily around 21:30
@@ -31,14 +31,18 @@ checkout:
   - repository: kotarotaniguchi0523/sbx-setup
     path: ./repos/sbx-setup
 
+# Pi in Freehand mode (Microsoft Research): one shell, a short prompt, and a
+# context the model edits itself. The extension is loaded from the checkout
+# inside the agent sandbox; it lives under .github/workflows/ so the agent's
+# App token (no `workflows` permission) cannot change it.
 engine:
-  id: copilot
-  model: gemini-4-neon
-  env:
-    COPILOT_PROVIDER_TYPE: openai
-    COPILOT_PROVIDER_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
-    COPILOT_PROVIDER_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-    COPILOT_MODEL: gemini-4-neon
+  id: pi
+  model: google/gemini-4-neon
+  args: ["--extension", ".github/workflows/pi-freehand/freehand.ts"]
+  # Experimental in gh-aw: the Pi session (with the model's context edits)
+  # carries over to the next run of this workflow on the same branch.
+  durable:
+    retention-days: 7
 
 network:
   allowed:
