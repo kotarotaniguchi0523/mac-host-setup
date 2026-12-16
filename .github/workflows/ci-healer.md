@@ -7,7 +7,7 @@ on:
   workflow_run:
     workflows: [ci, build, mise-relock, skills-relock]
     types: [completed]
-    branches: ["feat/**", "fix/**", "chore/**", "update/**", "deps/**", "renovate/**", "dependabot/**", "mise-bin/**", "flake-lock/**", "gh-aw/**", "aw/**", "relock/**"]
+    branches: ["feat/**", "fix/**", "chore/**", "update/**", "deps/**", "deps-agent/**", "renovate/**", "dependabot/**", "mise-bin/**", "flake-lock/**", "gh-aw/**", "aw/**", "relock/**", "docs/**", "ci/**"]
   workflow_dispatch:
   slash_command:
     name: heal-ci
