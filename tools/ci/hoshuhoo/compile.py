@@ -67,4 +67,15 @@ if __name__ == "__main__":
             guard = Path(__file__).with_name("repair-target.js").read_text()
             compiled = compiled.replace(marker, indent(guard, "            ") + marker)
             compiled = compiled.replace(env, "          REPAIR_APP_SLUG: ${{ steps.safe-outputs-app-token.outputs.app-slug }}\n" + env)
+            # The agent job can mint the OIDC token Infisical accepts, so it must
+            # run only code from the lock file, which the agent's App token (no
+            # `workflows` permission) cannot change. A repo script would be
+            # changeable through an auto-merged PR the agent pushed to.
+            run = "        run: bash tools/ci/hoshuhoo/ci-logs.sh\n"
+            logs = Path(__file__).with_name("ci-logs.sh").read_text()
+            if compiled.count(run) != 1 or "${{" in logs:
+                raise ValueError("Expected exactly one ci-logs step and no expressions in ci-logs.sh")
+            compiled = compiled.replace(run, "        run: |\n" + indent(logs, "          "))
+        if re.search(r"run: (bash |\./)?tools/", compiled):
+            raise ValueError(f"{workflow} runs a repository script; inline it")
         path.write_text(compiled)
