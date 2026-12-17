@@ -836,8 +836,8 @@ dependencies:
 - repo_url: vercel-labs/agent-browser
   name: agent-browser
   host: github.com
-  resolved_commit: f0a98351ec920bd826b22c98dacf8414f04b9832
-  resolved_ref: f0a98351ec920bd826b22c98dacf8414f04b9832
+  resolved_commit: d0f06133e8e30f699c6ac7d435e4dd04c899beea
+  resolved_ref: d0f06133e8e30f699c6ac7d435e4dd04c899beea
   version: unknown
   virtual_path: skills/agent-browser
   is_virtual: true
