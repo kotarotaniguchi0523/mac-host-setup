@@ -72,6 +72,18 @@ if __name__ == "__main__":
     for workflow in WORKFLOWS:
         path = ROOT / ".github/workflows" / (workflow + ".lock.yml")
         compiled = wire_credentials(path.read_text())
+        # Embed the adapter in the protected workflow, outside the checkout.
+        marker = "      - name: Execute Pi CLI\n"
+        adapter = Path(__file__).with_name("pi-gemini.py").read_text()
+        if compiled.count(marker) != 1 or compiled.count('"${RUNNER_TEMP}/gh-aw/actions/pi_provider.cjs"') != 1 or "${{" in adapter:
+            raise ValueError("Unexpected Pi provider wiring")
+        step = (
+            "      - name: Recognize completed Gemini responses in gh-aw v1.4.8\n"
+            "        run: |\n"
+            "          python3 -I - \"${RUNNER_TEMP}/gh-aw/actions/pi_provider.cjs\" <<'PY'\n"
+            + indent(adapter, "          ") + "          PY\n"
+        )
+        compiled = compiled.replace(marker, step + marker)
         if workflow == "ci-healer":
             marker = "            const { main } = require(path.join(actionsDir, 'process_safe_outputs.cjs'));"
             env = "          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG:"

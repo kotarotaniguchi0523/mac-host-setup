@@ -155,6 +155,10 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   ルート（`http://api-proxy:10003`）にするが、Pi の Gemini クライアントはベース URL に `/v1beta` が含まれる前提で
   版を足さず、プロキシもパスをそのまま転送する（Pi に切り替えて最初の手動実行で発覚）。`freehand.ts` が `session_start` で
   同じプロキシの `/v1beta` に付け替えている。gh-aw / AWF 側で直ったら外す。
+- **Pi 1.6.1 の Gemini は HTTP 応答イベントを出さない（#93）。** gh-aw v1.4.8 が全リクエスト失敗と誤判定するため、
+  `compile.py` は `pi-gemini.py` を両方の lock に埋め込む。配布された `pi_provider.cjs` の SHA-256 を確認し、
+  HTTP 応答イベントのない Gemini の正常終了（`message_end` の `stop`）を数える。上流更新時は
+  `node tools/ci/hoshuhoo/pi-gemini.test.cjs <gh-aw-actions の setup/js/pi_provider.cjs>` で再現と修正を確かめ、不要になったら外す。
 - **gh-aw は Actions のジョブログを常に最低の信頼度（`none`）に置く。** `min-integrity: approved` のエージェントは `get_job_logs` を読めず、
   ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
   ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、
