@@ -151,6 +151,10 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   毎ターンのメーターを足す。拡張はエージェントのサンドボックスの中で読み込まれるので、エージェントの App トークンで
   書き換えられない `.github/workflows/` に置く（npm などの外部パッケージにはしない）。Pi エンジンは activation ジョブでも
   `GEMINI_API_KEY` の有無を確かめるが、そこへ鍵と OIDC を渡さないよう `compile.py` がその確認ステップを外す。
+- **gh-aw v1.4.8 の Pi は Gemini を呼べない（最初の呼び出しが 404）。** gh-aw はベース URL を AWF のプロキシの
+  ルート（`http://api-proxy:10003`）にするが、Pi の Gemini クライアントはベース URL に `/v1beta` が含まれる前提で
+  版を足さず、プロキシもパスをそのまま転送する（Pi に切り替えて最初の手動実行で発覚）。`freehand.ts` が `session_start` で
+  同じプロキシの `/v1beta` に付け替えている。gh-aw / AWF 側で直ったら外す。
 - **gh-aw は Actions のジョブログを常に最低の信頼度（`none`）に置く。** `min-integrity: approved` のエージェントは `get_job_logs` を読めず、
   ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
   ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、

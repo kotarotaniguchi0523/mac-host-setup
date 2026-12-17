@@ -155,6 +155,19 @@ export default function freehand(pi: ExtensionAPI) {
 	let items: Item[] = [];
 	let note: string | undefined;
 
+	// gh-aw (v1.4.8) points Pi's Gemini model at the AWF proxy root
+	// (http://api-proxy:10003). Pi's google-generative-ai client expects the
+	// base URL to carry the API version and adds none, while the proxy forwards
+	// the path as is, so every call hit /models/... and got 404. Add /v1beta to
+	// that same proxy URL.
+	pi.on("session_start", async (_event, ctx) => {
+		const model = ctx.model;
+		if (model?.api !== "google-generative-ai" || !model.baseUrl) return;
+		const base = model.baseUrl.replace(/\/+$/, "");
+		if (/\/v1(beta|alpha)?\d*$/.test(base)) return;
+		pi.registerProvider(model.provider, { baseUrl: `${base}/v1beta` });
+	});
+
 	pi.on("before_agent_start", async (event) => {
 		event.systemPromptOptions.customPrompt = PROMPT;
 		pi.setActiveTools(pi.getActiveTools().filter((name) => !FILE_TOOLS.has(name)));
