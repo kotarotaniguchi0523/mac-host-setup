@@ -15,7 +15,7 @@ targets:
 dependencies:
   apm:
     # Browser automation / web fetching
-    - vercel-labs/agent-browser/skills/agent-browser#f0a98351ec920bd826b22c98dacf8414f04b9832 # v0.45.0
+    - vercel-labs/agent-browser/skills/agent-browser#d0f06133e8e30f699c6ac7d435e4dd04c899beea # v0.45.1
     # Desktop automation (agent-desktop). Same version as the CLI in mise/mise.toml. The CLI also
     # embeds these (`agent-desktop skills get`); declared here so the agent sees them as Skills.
     - vercel-labs/agent-desktop/skills/agent-desktop#e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29 # v1.4.1
