@@ -95,6 +95,7 @@ APM（Nix の `apm-cli`）で `claude`（`~/.claude/skills/`）・`codex`（`~/.
 | nu_scripts（nushell） | main @ 1e6533e | main @ 7541123（11-12、2 日未満） |
 | explainer | main @ ccdd7ba | 変化なし |
 | waza / waza-interactive | v0.40.1 | 最新 |
+| modern-web-guidance | v1.0.5（f86bda7、2026-12-14 公開） | 公開 4 日経過（2026-12-18）。`GoogleChrome/modern-web-guidance` の `skills/modern-web-guidance`。Apache-2.0。SKILL.md は `npx modern-web-guidance@latest` を案内するが、ガイド 217 本が `guides/` に同梱されるので npx は使わずファイルを読む |
 
 ## Claude Code プラグイン（`claude-plugins/`、2026-11-13）
 
