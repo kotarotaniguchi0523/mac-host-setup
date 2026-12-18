@@ -35,6 +35,10 @@ dependencies:
     - mizchi/explainer/skills/explainer#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     - mizchi/explainer/skills/explainer-book#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
     - mizchi/explainer/skills/first-reader#752da7c687e767c3efd8ea79f63c5f4f3d76e7b5 # main
+    # Google Chrome official Modern Web Guidance (modern HTML/CSS/client-side JS best practices).
+    # The SKILL.md itself calls `npx modern-web-guidance@latest`; the guides are also shipped as files
+    # under guides/, so agents read them from the deployed Skill instead of running npx.
+    - GoogleChrome/modern-web-guidance/skills/modern-web-guidance#f86bda736bdb4cf7391e097b74adb0c2c8b700d0 # v1.0.5
     # Official Waza skills (Skill evaluation CLI operation / interaction)
     - microsoft/waza/skills/waza#c63dc2efcc545063297347a1e1e3052a6f878337 # v0.42.5
     - microsoft/waza/skills/waza-interactive#c63dc2efcc545063297347a1e1e3052a6f878337 # v0.42.5
