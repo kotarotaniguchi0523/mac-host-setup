@@ -52,6 +52,18 @@ engine:
   durable:
     retention-days: 7
 
+# AWF has no price for gemini-4-neon, so it records Gemini requests without AI
+# credits. The daily guardrail (activation job, no pricing catalog: gh-aw#82243)
+# then counts every past run as the 1000-AIC maximum and stops the agent after
+# five runs a day. Gemini API list prices (USD / 1M tokens; implicit caching
+# only, so no cache writes are billed: cache_write is set to the input price).
+models:
+  default-ai-credits-pricing:
+    input: 3.0
+    output: 15.0
+    cache_read: 0.15
+    cache_write: 3.0
+
 network:
   allowed:
     - defaults

@@ -159,6 +159,10 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   `compile.py` は `pi-gemini.py` を両方の lock に埋め込む。配布された `pi_provider.cjs` の SHA-256 を確認し、
   HTTP 応答イベントのない Gemini の正常終了（`message_end` の `stop`）を数える。上流更新時は
   `node tools/ci/hoshuhoo/pi-gemini.test.cjs <gh-aw-actions の setup/js/pi_provider.cjs>` で再現と修正を確かめ、不要になったら外す。
+- **AWF の価格表に無いモデル（gemini-4-neon）は、frontmatter の `models.default-ai-credits-pricing` に単価を書く。**
+  無いと AWF は Gemini のリクエストを AI credits なしで記録し、日次ガードレール（activation ジョブ。価格表を持たない、gh-aw#82243）が
+  過去の実行を 1 回 1000 AIC と見なして、1 日 5 回でエージェントを止めた（#98〜#102）。単価は Gemini API の公開価格。
+  モデルを変えたら単価も直す。上流が価格を持つようになったら外す。
 - **gh-aw は Actions のジョブログを常に最低の信頼度（`none`）に置く。** `min-integrity: approved` のエージェントは `get_job_logs` を読めず、
   ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
   ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、
