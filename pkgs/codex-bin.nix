@@ -7,10 +7,10 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "codex";
-  version = "0.177.3";
+  version = "0.178.0";
   src = fetchurl {
     url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-package-aarch64-apple-darwin.tar.gz";
-    sha256 = "5cd7fc4752b7f9043fcbbf006ebe3bc733c7171ee5cdbf116fd43df1949b9736";
+    sha256 = "a039520624ee9051173c11d88c46a3623d8820e17315176586573b2d3b651f8a";
   };
   sourceRoot = ".";
   nativeBuildInputs = [ installShellFiles ];
