@@ -1427,8 +1427,8 @@ dependencies:
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: c63dc2efcc545063297347a1e1e3052a6f878337
-  resolved_ref: c63dc2efcc545063297347a1e1e3052a6f878337
+  resolved_commit: a9df9c4826084270c78eda0a7ba97b22ed38fb16
+  resolved_ref: a9df9c4826084270c78eda0a7ba97b22ed38fb16
   version: unknown
   virtual_path: skills/waza
   is_virtual: true
@@ -1458,8 +1458,8 @@ dependencies:
 - repo_url: microsoft/waza
   name: waza-interactive
   host: github.com
-  resolved_commit: c63dc2efcc545063297347a1e1e3052a6f878337
-  resolved_ref: c63dc2efcc545063297347a1e1e3052a6f878337
+  resolved_commit: a9df9c4826084270c78eda0a7ba97b22ed38fb16
+  resolved_ref: a9df9c4826084270c78eda0a7ba97b22ed38fb16
   version: unknown
   virtual_path: skills/waza-interactive
   is_virtual: true
