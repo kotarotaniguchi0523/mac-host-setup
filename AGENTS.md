@@ -167,7 +167,7 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
   ci-healer が原因を推測で報告した（#59）。`min-integrity` は下げない（公開リポジトリで、他人の Issue やコメントまでエージェントに届く）。
   ログはエージェント起動前のステップ（`tools/ci/hoshuhoo/ci-logs.sh`）が、owner か信頼する bot が起動した同じリポジトリの実行だけから取り、
   `/tmp/gh-aw/agent/ci-logs/` に置く。そのステップの `gh` が絞られないよう `integrity-proxy: false` にしている（エージェントの信頼度は変わらない）。
-- **gh-aw v1.4.8 の durable は、マスク済みの `***` でも直後にバックスラッシュが来ると認証情報と見なす。**
+- **gh-aw v1.4.8 の durable は、マスク済みの `***` でも認証情報と見なすことがある（直後にバックスラッシュが来るときと、URL の `x-access-token:***@`）。**
   CI ログの行末の `AUTHORIZATION: basic ***` がセッションの JSON で `***\n` になり、「Stage durable session files」が
   `Durable session contains a credential; refusing persistence` で止まって、点検が終わった ci-healer が赤になった（12/20・12/21）。
   `ci-logs.sh` が、認証方式の後ろと `x-access-token` などの決まったユーザーの URL にある `***` を、検出が値の終わりと見なす文字が続くときだけ `[REDACTED]` に書き換える。`***abc` やそれ以外の値は書き換えず、検出（`assertNoSecrets`）も緩めない。

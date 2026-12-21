@@ -50,15 +50,16 @@ failed_jobs() {
 # curl drops the Authorization header on the redirect to blob storage.
 #
 # GitHub has already masked secrets in the log as `***`, but gh-aw v1.4.8's
-# durable session screening reads a masked credential as a real one when a
-# backslash follows it in the session JSON: `AUTHORIZATION: basic ***` at the
-# end of a line (printed by checkout and create-pull-request) is stored as
-# `***\n`, which is not the bare marker it skips. It then refuses to save the
-# session and the run fails after the agent is done (12/20, 12/21). So a
-# masked value after an auth scheme, or as the password of a fixed token user
-# in a URL, is written as `[REDACTED]`, which it does skip. Only a `***`
-# followed by a character the screening stops at is replaced, so `***abc`,
-# `***:abc`, an unknown user name and any unmasked value still reach it.
+# durable session screening still reads some masks as credentials and then
+# refuses to save the session, so the run fails after the agent is done
+# (12/20, 12/21). `AUTHORIZATION: basic ***` at the end of a line (printed by
+# checkout and create-pull-request) is stored as `***\n` in the session JSON,
+# which is not the bare marker it skips, and in `https://x-access-token:***@`
+# it checks the whole userinfo. So those masks are written as `[REDACTED]`:
+# its value pattern stops at `[`, so nothing is left to check. Only a `***`
+# followed by a character where it ends a value is replaced, and in URLs only
+# for fixed token users, so `***abc`, `***:abc`, other user names and any
+# unmasked value still reach it.
 job_log() {
   curl -fsSL --retry 2 -H @<(printf 'Authorization: Bearer %s\n' "$GH_TOKEN") \
     "https://api.github.com/repos/$1/actions/jobs/$2/logs" |
