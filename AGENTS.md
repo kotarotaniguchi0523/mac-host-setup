@@ -170,7 +170,7 @@ macOS ホストへのソフトウェア導入・更新では、**サプライチ
 - **gh-aw v1.4.8 の durable は、マスク済みの `***` でも直後にバックスラッシュが来ると認証情報と見なす。**
   CI ログの行末の `AUTHORIZATION: basic ***` がセッションの JSON で `***\n` になり、「Stage durable session files」が
   `Durable session contains a credential; refusing persistence` で止まって、点検が終わった ci-healer が赤になった（12/20・12/21）。
-  `ci-logs.sh` が、認証方式の後ろと URL の userinfo にある `***` だけを `[REDACTED]` に書き換える。検出（`assertNoSecrets`）は緩めない。
+  `ci-logs.sh` が、認証方式の後ろと `x-access-token` などの決まったユーザーの URL にある `***` を、検出が値の終わりと見なす文字が続くときだけ `[REDACTED]` に書き換える。`***abc` やそれ以外の値は書き換えず、検出（`assertNoSecrets`）も緩めない。
   上流で直ったら外す。
 - **HoshuHoo の Gemini の鍵は Infisical の Identity（OIDC Auth）が GitHub の OIDC トークンの claim で絞っている。**
   `actor_id` を owner だけにしていたため、Renovate などの bot が起こした `workflow_run` の ci-healer が鍵を取れず、
