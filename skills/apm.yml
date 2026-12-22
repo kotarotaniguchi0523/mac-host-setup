@@ -24,7 +24,7 @@ dependencies:
     # Artifact Share CLI skill (sharing / previewing generated artifacts)
     - artifactshare/artifactshare/packages/cli/skills/artifactshare#e74d2d247e96897c2571d6e9f288e7b6658a47e4 # cli-v0.24.1
     # Japanese proofreading (rewrite AI-generated Japanese into natural Japanese)
-    - nanaism/yomiyasu/skills/yomiyasu#f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b # v3.5.1
+    - nanaism/yomiyasu/skills/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288 # v3.6.0
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
