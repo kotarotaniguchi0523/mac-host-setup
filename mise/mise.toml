@@ -9,7 +9,7 @@
 node                          = "26.15.0"
 # Moved from Nix (nixpkgs had not packaged a newer release for 39 / 102 days, AUDIT.md).
 pnpm                          = "12.30.0"
-"npm:textlint"                = "16.1.4"
+"npm:textlint"                = "16.2.0"
 # obscura: headless browser for AI agents. nixpkgs had 0.2.2 (53 days behind). No checksums or
 # attestation upstream: the hash mise records in mise.lock on first lock is what is enforced.
 # The plain (not stealth / no-render) build, chosen per platform.
