@@ -156,13 +156,13 @@ backend = "npm:textlint"
 specifiers = ["16.2.0"]
 
 [[tools."packslip:github.com/kotarotaniguchi0523/sbxray"]]
-version = "0.2.1"
+version = "0.3.1"
 backend = "packslip:github.com/kotarotaniguchi0523/sbxray"
-specifiers = ["0.2.1"]
+specifiers = ["0.3.1"]
 
 [tools."packslip:github.com/kotarotaniguchi0523/sbxray"."platforms.macos-arm64"]
-checksum = "sha256:63d42b7823be9bc07266c3487d0414e6aed67551ec58042510de7e38b977e5e9"
-url = "https://github.com/kotarotaniguchi0523/sbxray/releases/download/v0.2.1/sbxray_0.2.1_darwin_arm64.tar.gz"
+checksum = "sha256:e405f5c9558bd88e9504fa05bbc48319eb08cf92123ad69af4e8eb083f4b6dcd"
+url = "https://github.com/kotarotaniguchi0523/sbxray/releases/download/v0.3.1/sbxray_0.3.1_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/kotarotaniguchi0523/sbxray/.github/workflows/release.yml"
 repository_ids = { repository = "1465001786" }
 
