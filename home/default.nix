@@ -49,11 +49,11 @@
       {
         doInstallCheck = false;
       }
-      // lib.optionalAttrs (lib.versionOlder version "0.55.2") {
-        version = "0.55.2";
+      // lib.optionalAttrs (lib.versionOlder version "0.57.0") {
+        version = "0.57.0";
         src = fetchurl {
-          url = "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-darwin.tar.gz";
-          hash = "sha256-AqdLLEmW/c5OfhMRCIqVztiFth1wX6ZYxkkViyPgA/Q=";
+          url = "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-darwin.tar.gz";
+          hash = "sha256-XbffDY2Y/+Ve2FOMI1HHP6n6epQfztWOlDJefysQmVQ=";
         };
       }
     ))
@@ -61,7 +61,7 @@
     # --- AI agents
     pi-coding-agent
     agent-browser
-    (if lib.versionOlder codex.version "0.177.3" then callPackage ../pkgs/codex-bin.nix { } else codex)
+    (if lib.versionOlder codex.version "0.180.0" then callPackage ../pkgs/codex-bin.nix { } else codex)
     # Antigravity CLI (`agy`, unfree: Google's tarball pinned by hash). T3 Code's Antigravity provider
     # runs `agy acp` (>= 1.5.0) found on PATH when its Binary path is blank; T3's own managed runtime
     # (self-updating, outside these declarations) is not installed (AUDIT.md).

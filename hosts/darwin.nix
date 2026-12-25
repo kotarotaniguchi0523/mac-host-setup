@@ -4,6 +4,7 @@
   user,
   home,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -38,6 +39,18 @@
   # 1Password CLI. The module installs `op` at /usr/local/bin/op: the 1Password app integration
   # (Touch ID, Shell Plugins) only works from that path. tools/check.sh verifies its signature.
   programs._1password.enable = true;
+  # Backport NixOS/nixpkgs@357363d2a42fea24ce46ae5191bce8e15087996b until the lock catches up.
+  programs._1password.package = lib.mkIf (pkgs._1password-cli.version == "2.43.0") (
+    pkgs._1password-cli.overrideAttrs (
+      finalAttrs: _: {
+        version = "2.44.0";
+        src = pkgs.fetchurl {
+          url = "https://cache.agilebits.com/dist/1P/op2/pkg/v${finalAttrs.version}/op_apple_universal_v${finalAttrs.version}.pkg";
+          hash = "sha256-O+0PmcDcK6fZlc8JfdiImz9WCe/vsbERMAvouDYBp1w=";
+        };
+      }
+    )
+  );
 
   # Homebrew is not used (AGENTS.md). nix-darwin's homebrew module stays disabled.
   homebrew.enable = false;
