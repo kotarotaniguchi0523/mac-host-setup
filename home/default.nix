@@ -5,7 +5,10 @@
   ...
 }:
 {
-  imports = [ ./launchd.nix ];
+  imports = [
+    ./launchd.nix
+    ./review-lab.nix
+  ];
 
   home.username = user;
   home.homeDirectory = home;

@@ -73,7 +73,10 @@
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
-      # APM (Skills) for tools/skills-apply.sh and CI: the same build as the one on the host PATH.
-      packages.${system}.apm = nixpkgs.legacyPackages.${system}.apm-cli;
+      packages.${system} = {
+        # APM for tools/skills-apply.sh and CI.
+        apm = nixpkgs.legacyPackages.${system}.apm-cli;
+        review-lab = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/pr-review-lab.nix { };
+      };
     };
 }

@@ -10,6 +10,10 @@ import "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Builtins.
 
 local all = new Mapping<String, Step> {
     ["betterleaks"] = Builtins.betterleaks
+    ["review-lab"] = new Step {
+        glob = List("review-lab/**")
+        check = "node --test review-lab/*.test.mjs"
+    }
     ["shellcheck"] = new Step {
         glob = List("tools/**/*.sh")
         // -x + source-path: follow `. lib.sh` (the directives name it relative to the repo root)
@@ -46,6 +50,7 @@ hooks {
             ["betterleaks"] = all["betterleaks"]
             ["shellcheck"] = all["shellcheck"]
             ["pii"] = all["pii"]
+            ["review-lab"] = all["review-lab"]
             ["nixfmt"] = all["nixfmt"]
             ["jactionlint"] = all["jactionlint"]
             ["pinact"] = all["pinact"]

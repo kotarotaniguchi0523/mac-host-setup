@@ -62,3 +62,17 @@ mise trust . && mise install --locked && hk install   # このリポジトリ用
 | Actions | GitHub 製と `jdx/mise-action` のみ許可、**SHA 固定を必須**、workflow の既定権限は read |
 | セキュリティ | secret scanning + push protection、Dependabot アラート、private vulnerability reporting |
 | Renovate | minor / patch と脆弱性修正は必須チェックが通れば自動マージ。major と pin / digest は手動 |
+
+## PR をレビュー教材にする
+
+[学習の進め方と研究の根拠](docs/review-learning.md) ・ [T3 Code の自動起動と Webhook](docs/t3-review-workflow.md)
+
+通常の適用後、GitHub と Claude Code にログインした Mac で `pr-review-lab 128` を実行する。既存の Google Chrome と WebGL 2 が必要。出力先はこのリポジトリの `.agent/review-lab/<PR番号>/<base SHA>-<head SHA>/`。パスは実行後にも表示する。
+
+- **lesson.html** をブラウザで開く。視点をドラッグし、次の処理を予測してから「反例を試す」で条件を変える。止まる場所と理由を自分の予想と比べ、最後に「理解度を確認」で応用問題を解く。単一ファイルでオフライン利用できる。
+- **lesson.mp4** は同じ場面の通常経路と反例を各 8 秒で再生する無音の動画。1280 × 720、24 fps。Three.js の[基本形状](https://threejs.org/manual/pages/primitives.html)で処理、流れ、停止点を描き、Chrome で時刻ごとに描画して FFmpeg で符号化する。
+- **lesson.json** は [Claude Code](https://code.claude.com/docs/en/cli-reference) の Opus 5.6 が作る各場面の構成、注目点、停止点、解説、問題。ツール利用を無効にし、検証したデータを固定プレイヤーに渡す。生成されたコードや PR ブランチは実行しない。
+
+対象は ghq の配置から決まる同じ公開リポジトリ内の PR。所有者、メンバー、共同作業者、または指定した更新 bot の PR に限る。ファイル名と差分を先頭 100 ファイル、各 8,000 文字、差分合計 48,000 文字までモデルに送る。バイナリや大きな差分に欠落があり得る。生成物の行番号、仮説、確認コマンドは元の差分と照合する。教材は自動投稿しない。
+
+同じ改訂の再実行は完成済みの教材を再利用する。動画だけ失敗した場合は同じ番号で再実行できる。強制終了で `.busy` が残ったら、生成プロセスが終了したことを確認して対象の空ディレクトリだけを `rmdir` で取り除く。動作確認には `node --test review-lab/*.test.mjs` と `nix build .#review-lab --no-link` を使う。

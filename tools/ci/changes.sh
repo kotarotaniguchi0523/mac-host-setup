@@ -14,7 +14,7 @@ base="${1:-}" head="${2:-HEAD}"
 # area -> extended regex over changed paths. Shared infrastructure (lib.sh, this script, ci.yml,
 # the setup-mise action) belongs to every area that uses it.
 shared='^(tools/lib\.sh|tools/ci/changes\.sh|\.github/workflows/ci\.yml)$'
-nix_re='(\.nix$|^flake\.lock$|^pkgs/|^tools/install-nix\.sh$|^tools/ci/nix-check\.sh$)'
+nix_re='(\.nix$|^flake\.lock$|^pkgs/|^review-lab/|^tools/install-nix\.sh$|^tools/ci/nix-check\.sh$)'
 skills_re='(^skills/|^tools/skills-apply\.sh$|^tools/ci/skills-lock\.sh$|^flake\.(nix|lock)$)'
 mise_re='(^mise\.(toml|lock)$|^mise/|^pkgs/mise-bin\.json$|^tools/ci/mise-lock\.sh$|^\.github/actions/setup-mise/)'
 
