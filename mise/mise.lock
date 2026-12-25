@@ -82,20 +82,20 @@ url = "https://github.com/init-co-jp/diff-tour/releases/download/v0.7.0/diff-tou
 url_api = "https://api.github.com/repos/init-co-jp/diff-tour/releases/assets/761645754"
 
 [[tools."github:microsoft/waza"]]
-version = "0.42.5"
+version = "0.42.6"
 backend = "github:microsoft/waza"
-specifiers = ["v0.42.5"]
+specifiers = ["v0.42.6"]
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784935"
+checksum = "sha256:fd64dfc85b4b199fd034b6a53a1846c2b1e08784ed2b767e576529ea92f19451"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400367"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:05e304ebcb5d345c4734f806ab0b6aac23103df334d410ca38140abd6703d401"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784741"
+checksum = "sha256:41f13b0231066febd030ca38068bce2ab84b6ad99db5463e9fa1fb2d8677cb60"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400284"
 provenance = "github-attestations"
 
 [[tools."github:yusukebe/ax"]]
@@ -144,25 +144,25 @@ backend = "npm:secretlint"
 specifiers = ["14.1.0"]
 
 [[tools."npm:t3"]]
-version = "0.1.16"
-aube = { path = "locks/npm-t3/0.1.16", digest = "sha256:0ed1101dacea9893c5f0beebb2c7a62460836875a0b63b29c4c11de47a816272" }
+version = "0.1.17"
+aube = { path = "locks/npm-t3/0.1.17", digest = "sha256:91e97883f85a13b127f98cc90955acf6672ae8c77c7d5263a3516c1578810c1a" }
 backend = "npm:t3"
-specifiers = ["0.1.16"]
+specifiers = ["0.1.17"]
 
 [[tools."npm:textlint"]]
-version = "16.1.4"
-aube = { path = "locks/npm-textlint/16.1.4", digest = "sha256:351fc3dc9b93dd33f4a0473ac7bb13f0c6d60f03e75cf2230440cbcbfe911608" }
+version = "16.2.0"
+aube = { path = "locks/npm-textlint/16.2.0", digest = "sha256:a8c39de95e9e270980f5def9197b2bf0752f4eab5acd07b77e930959ce59127e" }
 backend = "npm:textlint"
-specifiers = ["16.1.4"]
+specifiers = ["16.2.0"]
 
 [[tools."packslip:github.com/kotarotaniguchi0523/sbxray"]]
-version = "0.2.1"
+version = "0.3.1"
 backend = "packslip:github.com/kotarotaniguchi0523/sbxray"
-specifiers = ["0.2.1"]
+specifiers = ["0.3.1"]
 
 [tools."packslip:github.com/kotarotaniguchi0523/sbxray"."platforms.macos-arm64"]
-checksum = "sha256:63d42b7823be9bc07266c3487d0414e6aed67551ec58042510de7e38b977e5e9"
-url = "https://github.com/kotarotaniguchi0523/sbxray/releases/download/v0.2.1/sbxray_0.2.1_darwin_arm64.tar.gz"
+checksum = "sha256:e405f5c9558bd88e9504fa05bbc48319eb08cf92123ad69af4e8eb083f4b6dcd"
+url = "https://github.com/kotarotaniguchi0523/sbxray/releases/download/v0.3.1/sbxray_0.3.1_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/kotarotaniguchi0523/sbxray/.github/workflows/release.yml"
 repository_ids = { repository = "1465001786" }
 
