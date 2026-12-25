@@ -1,0 +1,7 @@
+{
+  "name": "pr-review-lab",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test *.test.mjs" },
+  "dependencies": { "three": "0.188.0" }
+}

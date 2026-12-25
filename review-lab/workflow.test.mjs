@@ -17,7 +17,9 @@ test('Review Lab routes only authenticated PR numbers to the fixed executable', 
   const T3 = {
     exec: async (file, args) => {
       if (file === '/usr/bin/security') return {stdout: key + '\n'};
-      calls.push([file, args]);
+      assert.equal(file,'/bin/lesson');
+      calls.push(args);
+      return {stdout: args[0]==='prepare' ? JSON.stringify({revision:'rev',brief:'compose'}) : 'ok'};
     },
     workflow(name, config, body) { workflows.set(name, body); return body; },
     webhook: name => name,
@@ -25,9 +27,15 @@ test('Review Lab routes only authenticated PR numbers to the fixed executable', 
     *step(name, options, effect) { return yield effect.try(); },
     *invoke(name, body, input) { yield* body(input); return {outcome:'completed'}; },
     *title() {},
+    *subject() {},
+    *agent(name, options) {
+      assert.equal(options.model.instanceId,'claudeAgent');
+      assert.equal(options.model.model,'claude-opus-5-6');
+      return {value:{source:'test'}};
+    },
     *skip() {},
   };
-  const schema = {Struct: fields => fields, NullOr: type => type};
+  const schema = {optional:x=>x,Array:x=>x,Struct: fields => fields, NullOr: type => type};
   const module = await import('data:text/javascript;base64,' + Buffer.from(
     template.replace('const repository =', 'export function register(T3, Schema, Effect) {\nconst repository =') + '\n}'
   ).toString('base64'));
@@ -51,9 +59,14 @@ test('Review Lab routes only authenticated PR numbers to the fixed executable', 
   await call('-hook', sign({...event, repository:{...repo, private:true}}));
   await call('-opened', {host:'github.com',repository:'foreign/project',number:42});
   await call('', {number:'42;echo'});
+  await call('-request',{method:'POST',body:'{"number":42,"prompt":"ignored"}'});
+  await call('-request',{method:'GET',body:'{"number":42}'});
   assert.deepEqual(calls, []);
   await call('-hook', sign(event));
   await call('-opened', {host:'github.com',repository,number:43});
   await call('', {number:44});
-  assert.deepEqual(calls, ['42','43','44'].map(n => ['/bin/lesson',[n]]));
+  await call('-request',{method:'POST',body:'{"number":45}'});
+  assert.deepEqual(calls, ['42','43','44','45'].flatMap(n=>[
+    ['prepare',n],['render',n,'rev'],['publish',n,'rev']
+  ]));
 });

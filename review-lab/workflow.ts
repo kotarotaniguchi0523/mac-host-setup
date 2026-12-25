@@ -34,21 +34,43 @@ async function verifiedNumber({method, headers, body}) {
   return event.number;
 }
 
-// Manual entry point and common child for both triggers. Do not automatically
-// retry a paid generation. Resume a paused run after checking its local output.
+// All effects below have independent journal entries. A publication retry
+// resumes from the saved agent result and rendered files.
+const lessonSchema = Schema.Struct({
+  title: Schema.String, seconds: Schema.Number,
+  controls: Schema.Array(Schema.String), source: Schema.String,
+});
 const generate = T3.workflow('pr-review-lab', {
-  version: 1, payload: Schema.Struct({number: Schema.Number}),
+  version: 2, payload: Schema.Struct({number: Schema.Number, issue: Schema.optional(Schema.Number)}),
   concurrency: 1, resumeAfter: [],
-}, Effect.fn(function* ({number}) {
-  if (!validNumber(number)) return yield* T3.skip('Invalid PR number');
+}, Effect.fn(function* ({number, issue}) {
+  if (!validNumber(number) || (issue !== undefined && !validNumber(issue)))
+    return yield* T3.skip('Invalid PR or issue');
+  yield* T3.subject(`https://github.com/${repository}/pull/${number}`);
   yield* T3.title(`PR #${number} · Review Lab`);
-  yield* T3.step('generate', {returns: Schema.Boolean}, Effect.tryPromise({
+  const task = (name, args, input) => T3.step(name, {returns: Schema.String}, Effect.tryPromise({
     try: async signal => {
-      await run(command, [String(number)], {signal, timeout: 30 * 60 * 1000});
-      return true;
+      const child = run(command, [name, String(number), ...args], {
+        signal, timeout: 30 * 60 * 1000, maxBuffer: 2 * 1024 * 1024,
+      });
+      child.child?.stdin.end(input);
+      return (await child).stdout.trim();
     },
-    catch: () => Error(`Generation failed for PR #${number}. Check eligibility, authentication and local output.`),
+    catch: () => Error(`Review Lab ${name} failed for PR #${number}. Inspect the failed step and local cache.`),
   }));
+  const {revision, brief} = JSON.parse(yield* task('prepare', []));
+  if (brief) {
+    const result = yield* T3.agent('author', {
+      project, model: {instanceId:'claudeAgent', model:'claude-opus-5-6'},
+      runtimeMode:'approval-required', timeout:'20 minutes', returns: lessonSchema,
+      title:`Three.js · PR #${number}`, brief,
+    });
+    yield* task('render', [revision], JSON.stringify(result.value));
+  }
+  const targets = issue === undefined ? [] : [String(issue)];
+  const links = yield* task('publish', [revision, ...targets]);
+  yield* T3.title(`PR #${number} · Review Lab · 公開済み`);
+  return links;
 }));
 
 const dispatch = Effect.fn(function* (number) {
@@ -58,7 +80,7 @@ const dispatch = Effect.fn(function* (number) {
 });
 
 T3.workflow('pr-review-lab-opened', {
-  version: 1, payload: T3.PullRequest,
+  version: 2, payload: T3.PullRequest,
   triggers: [T3.pullRequests.opened({project})],
 }, Effect.fn(function* (pr) {
   if (pr.host !== 'github.com' || pr.repository !== repository || !validNumber(pr.number))
@@ -67,7 +89,7 @@ T3.workflow('pr-review-lab-opened', {
 }));
 
 T3.workflow('pr-review-lab-hook', {
-  version: 1, payload: T3.WebhookRequest, triggers: [T3.webhook('github')],
+  version: 2, payload: T3.WebhookRequest, triggers: [T3.webhook('github')],
   resumeAfter: [],
 }, Effect.fn(function* (request) {
   const number = yield* T3.step('verify', {returns: Schema.NullOr(Schema.Number)}, Effect.tryPromise({
@@ -76,4 +98,18 @@ T3.workflow('pr-review-lab-hook', {
   }));
   if (number === null) return yield* T3.skip('Invalid signature or unrelated event');
   yield* dispatch(number);
+}));
+
+// T3's private hook URL authenticates these POSTs. Never accept a repository,
+// shell command, Issue destination or agent prompt from the caller.
+T3.workflow('pr-review-lab-request', {
+  version: 1, payload: T3.WebhookRequest, triggers: [T3.webhook('review')],
+  resumeAfter: [],
+}, Effect.fn(function* ({method,body}) {
+  if (method !== 'POST') return yield* T3.skip('Expected POST');
+  let payload;
+  try { payload=JSON.parse(body); } catch { return yield* T3.skip('Invalid JSON'); }
+  if (!validNumber(payload?.number) || Object.keys(payload).length!==1)
+    return yield* T3.skip('Expected a PR number');
+  yield* dispatch(payload.number);
 }));

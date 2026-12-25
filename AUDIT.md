@@ -183,8 +183,8 @@ mise 2026.11.5 は paranoid 下で pnpm を拒否する（provenance を検証�
 組み込みの **aube** に変更し、Takumi Guard（`npm.flatt.tech`）経由で provenance を検証して導入できることを確認した
 （npm:t3 / agent-desktop / secretlint / textlint）。
 
-## PR 学習用の Three.js と動画出力（2026-12-25）
+## PR 学習用の動画出力（2026-12-25）
 
-- `tools/compare-source.sh threejs npm:three` では固定 nixpkgs の `threejs` は無し、mise の npm バックエンドは `Security: [none]`。CLI を含まないライブラリなので、自前の [Nix derivation](pkgs/pr-review-lab.nix) で [three 0.188.0](https://registry.npmjs.org/three/0.188.0)（npm の公開時刻 2026-12-21 05:03 UTC）を固定した。公式 npm 配布物の SHA-512 とホストの npm レジストリの integrity が一致。Nix で tarball の SHA-256 を検証し、ES modules 2 本と MIT ライセンスを取り出す。npm のスクリプトは実行しない。配布元の署名や provenance は未検証でレベル C。Home Manager が `~/.local/share/three/` に公開する。
-- `tools/compare-source.sh ffmpeg` は Nix 9.0.2、ソースハッシュあり、aarch64-darwin 対応、cache.nixos.org の署名あり（B）。mise は conda で `Security: [none]`。Nix の ffmpeg を生成コマンドの PATH にだけ追加し、libx264 の出力を確認した。
-- Node は既存の mise、gh は Nix、Claude Code は既存の署名点検対象。モデルは `claude-opus-5-6`。Chrome はホストに既にある Google Chrome を一時プロファイルで使用し、今回の宣言はブラウザを導入・更新しない。外部モデル素材、追加の Claude Code プラグイン、CDN は使わない。
+- Three.js は [プロジェクト内の pnpm 依存](review-lab/package.json)。0.188.0（2026-12-21 公開）の integrity を lock に記録。ワークフローが `.agent/review-lab/deps/` 内で `pnpm install --frozen-lockfile --ignore-scripts` を使う。配布元署名は未検証。
+- `tools/compare-source.sh ffmpeg` は Nix 9.0.2、ソースハッシュあり、aarch64-darwin 対応、cache.nixos.org の署名あり（B）。mise は conda で `Security: [none]`。Nix の ffmpeg を Workflow の補助プロセスの PATH にだけ追加し、libx264 の出力を確認した。
+- Node と pnpm は既存の mise、gh は Nix。T3 Code の Claude プロバイダーで `claude-opus-5-6` を指定する。既存の Google Chrome を一時プロファイルで使用する。追加の CLI、外部 3D モデル、プラグインのグローバル導入はない。

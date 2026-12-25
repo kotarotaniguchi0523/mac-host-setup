@@ -1,29 +1,29 @@
 {
   pkgs,
   repoDir,
-  lib,
   ...
 }:
 let
-  lab = pkgs.callPackage ../pkgs/pr-review-lab.nix { };
-  # The declared ghq checkout determines which public repository can be read.
   repository = "${baseNameOf (dirOf repoDir)}/${baseNameOf repoDir}";
-  command = pkgs.writeShellScriptBin "pr-review-lab" ''
-    exec ${lab}/bin/pr-review-lab-internal ${lib.escapeShellArg repository} \
-      ${lib.escapeShellArg "${repoDir}/.agent/review-lab"} ${lab}/share/three "$@"
+  # Pin the workflow helper to the applied revision, even during a branch switch.
+  command = pkgs.writeShellScript "review-lab" ''
+    set -eu
+    export PATH="${
+      pkgs.lib.makeBinPath [
+        pkgs.gh
+        pkgs.ffmpeg
+      ]
+    }:$HOME/.local/share/mise/shims:/usr/bin:/bin:/usr/sbin:/sbin"
+    cd "$HOME"
+    exec node ${../review-lab}/main.mjs ${pkgs.lib.escapeShellArg repository} \
+      ${pkgs.lib.escapeShellArg "${repoDir}/.agent/review-lab"} "$@"
   '';
   workflow =
     builtins.replaceStrings
       [ "@repository@" "@project@" "@command@" ]
-      [
-        (builtins.toJSON repository)
-        (builtins.toJSON repoDir)
-        (builtins.toJSON "${command}/bin/pr-review-lab")
-      ]
+      [ (builtins.toJSON repository) (builtins.toJSON repoDir) (builtins.toJSON "${command}") ]
       (builtins.readFile ../review-lab/workflow.ts);
 in
 {
-  home.packages = [ command ];
   home.file.".t3/workflows/pr-review-lab.ts".source = pkgs.writeText "pr-review-lab.ts" workflow;
-  home.file.".local/share/three".source = "${lab}/share/three";
 }

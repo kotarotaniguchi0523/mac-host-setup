@@ -1,44 +1,44 @@
-# T3 Code で PR 教材を生成する
+# T3 Code で PR を Three.js 教材にする
 
-このリポジトリに新しく届く PR を学習対象にするには、T3 Code の **Workflows** だけで始められる。既存 PR への追加 push も追いたいときだけ GitHub Webhook を追加する。どちらも生成処理には PR 番号だけを渡す。
+## 起動と公開範囲
 
-## 適用と最初の確認
+マージ後に通常の手順で Terminal.app から `tools/update.sh` を実行する。Home Manager が [定義](../review-lab/workflow.ts) を `~/.t3/workflows/pr-review-lab.ts` に置く。T3 Code でこの ghq プロジェクトを開き、Settings → Labs → Workflows が有効なら読み込み後に新規 PR の監視が始まる。ワークフロー専用ディレクトリを変更している場合は配置先も合わせる。既存の Chrome、WebGL 2、GitHub への書き込み権限、T3 の Claude 認証、モデル利用枠が必要。
 
-1. マージ後、通常の手順で Terminal.app から `tools/update.sh` を実行する。Home Manager が [定義](../review-lab/workflow.ts) にこのホストのプロジェクトと実行ファイルのパスを入れ、`~/.t3/workflows/pr-review-lab.ts` に配置する。ファイル内の置換記号が残っているソースをそのままコピーしない。T3 のホームや `T3CODE_WORKFLOWS` を変更している場合は実際の監視先と配置先をそろえる。
-2. T3 の対象プロジェクトで GitHub の PR を読めることを確認する。Settings → Labs → Workflows を有効にすると、定義の読み込み後に開かれた PR が約 1 分ごとの監視対象になる。**生成時は差分抜粋がモデルに送信され、利用枠を消費する**。常時監視が不要なら Workflows を有効にせず CLI から直接生成できる。
-3. 既存 PR には手動起動を使う。例の 123 とキーを実際の対象に合わせる。キーを再利用すると T3 は元の実行を返す。別の改訂を取り込む場合は新しいキーにする。
+| T3 の定義 | 入口 |
+|---|---|
+| `pr-review-lab-opened` | `T3.pullRequests.opened` が同じプロジェクトに新しく届いた PR を約 1 分ごとに検知 |
+| `pr-review-lab-request` | `T3.webhook('review')` が本文 `{"number":129}` の POST を受理。GitHub 側の Webhook 設定は不要 |
+| `pr-review-lab-hook` | `T3.webhook('github')` が GitHub から署名付きの PR イベントを受け取る任意の入口 |
+| `pr-review-lab` | 上の入口が `T3.invoke` する共通処理。既存 PR には手動でも使える |
 
 ```bash
-t3 workflow start pr-review-lab --input '{"number":123}' --key pr-123-v1
+t3 workflow start pr-review-lab --input '{"number":129}' --key review-129-a
 t3 workflow list --limit 10
 ```
 
-[T3 公式の Workflows](https://t3.codes/docs/workflows) と [CLI リファレンス](https://t3.codes/docs/cli) に設定と操作がある。デスクトップ Beta 0.1.17 の同梱実装および手元の `t3 workflow start --help` でも確認した。Labs の機能なので、版を更新するときは読み込み方法やトリガーの仕様を再確認する。
+同じキーは同じ実行を返す。別の改訂には新しいキーを使う。手動入力で `issue` に正の整数を指定すると、PR とその Issue だけに出す。指定がなければ GitHub が返すクローズ対象の先頭 50 件から同じリポジトリの Issue を選ぶ。無関係な Issue は新設しない。
 
-## 3 つの定義の役割
+## T3 Code の中で何が動くか
 
-| 定義 | 入力と判断 |
-| --- | --- |
-| `pr-review-lab-opened` | `pullRequests.opened` が通知した GitHub ホスト、リポジトリ、PR 番号を確認する。既存 PR は初回に一括生成されない。 |
-| `pr-review-lab-hook` | `webhook('github')` の本文を署名検証し、同じ公開リポジトリ内の PR で `opened`、`reopened`、`synchronize`、`ready_for_review` のときに進む。 |
-| `pr-review-lab` | 上の両経路から呼ばれる共通処理。手動でも起動できる。正の整数だけを固定コマンドの引数に渡す。同時実行は 1 件、制限時間は 30 分。 |
+1. **prepare** で GitHub から PR を再取得する。同一の公開リポジトリで、所有者・メンバー・共同作業者・許可した更新 bot の PR が対象。先頭 100 ファイル、各 8,000 文字、差分合計 48,000 文字までを使う。前後で base と head が変わったら中断する。
+2. **author** は `T3.agent`。実機のプロバイダー ID `claudeAgent` と `claude-opus-5-6` を指定し、承認が必要なモードで新規スレッドを作る。差分は信頼しないデータとして渡す。生成コード、タイトル、操作名、秒数を `t3_submit_output` で返す。差分と出力が T3 の履歴に残る。想定外のツール実行は承認しない。
+3. **render** は Opus が書いた JavaScript を専用 Worker 内で実行する。Three.js と作品を HTML に同梱し、CSP で外部通信を制限する。共通部分は描画面、時刻、操作入力、録画。映像も操作時の分岐もモデルのコードが決める。Chrome の一時プロファイルと継承パイプで 1280 × 720、24 fps の無音動画を出す。Worker は OS レベルの隔離ではなく、資源の過剰消費や生成内容の誤りは起こり得る。
+4. **publish** は改訂を再確認し、[PR Artifacts](https://docs.github.com/en/rest/pulls/artifacts) に head SHA 付きの HTML と MP4 を参照する Markdown を名前で作成・更新する。[Issue Artifacts](https://docs.github.com/en/rest/issues/artifacts) では PR 番号を名前に含め、同じ投稿者のものを更新する。動画は [GitHub 公式拡張の添付処理](https://github.com/github/gh-pr-artifact/blob/main/internal/attachments/client.go) に沿ってアップロードする。HTML はソースを確認してから Preview を開く。
 
-T3 は名前の付いた処理単位（step）の完了結果を保存する。再開時には本体の先頭から実行して、完了済みの結果を再利用する。このため Keychain の参照とコマンド実行をそれぞれ step に閉じ込めた。モデル呼び出しの途中で終了すると、再開時に課金が重なる可能性がある。生成失敗時は自動再試行を止めている。既存の実行がある状態で本体を変更するときは、[公式の定義ガイド](https://github.com/pingdotgg/t3code/blob/main/skills/t3-workflows/SKILL.md) に沿って旧版を残し `version` を上げる。
+同時実行は 1 件。成果物は `.agent/review-lab/v2/<番号>/<base>-<head>/` にキャッシュする。再開は `t3 workflow show <id>` で失敗箇所を確認して `t3 workflow resume <id>`。成功したステップは復元される。生成コード自体が壊れているときは新しいキーで起動し直す。PR が動いたときも新しい実行にする。
 
-## 追加 push を追うとき
+## T3 Webhook の扱い
 
-- GitHub から安全に到達できる HTTPS の受け口が必要。用意できない場合は新規 PR の監視と手動起動を使う。T3 の管理画面やサーバー全体はインターネットに公開しない。
-- macOS のキーチェーンアクセスで、サービス名 `pr-review-lab.github-webhook` の汎用パスワードとして十分に長いランダムな共有鍵を 1 件登録する。GitHub の Secret に同じ値を使う。鍵をコマンド行や Nix 設定に書かない。
-- `t3 workflow hooks` の出力から `pr-review-lab-hook` の `github` 用パスだけを使用する。**パス自体が秘密**なのでログや会話に貼らない。HTTPS の入口はこのパスへの POST だけを許可し、本文を変換せず、署名・イベント・配信 ID のヘッダーを保持する。アクセスログにパスを残さない。
-- GitHub の対象リポジトリの Settings → Webhooks で、この URL、`application/json`、上記 Secret、SSL 検証有効、イベントは **Pull requests** のみを選ぶ。GitHub の ping は生成対象外。実際の PR 配信後に GitHub の Recent Deliveries と T3 の実行履歴の両方で確認する。
-- T3 は同じ `X-GitHub-Delivery` の再送を重複として扱い、1 MiB 超の本文を拒否する。ポーリングと webhook の両方で同じ PR が届く場合や、異なる配信 ID で同じ変更が届く場合もある。生成対象はコマンド実行時に GitHub API から読み直した版で、すべての中間コミットの保存は保証しない。
+`t3 workflow hooks` が返すパスは認証情報を含む。保存・貼り付け・アクセスログへの記録を避ける。T3 サーバーの URL に目的のパスを付けて POST する。再送には同じ `Idempotency-Key` を使う。共有相手は生成と公開を起動できる。外部から必要な場合も T3 の管理画面全体を公開しない。
 
-署名は生の UTF-8 本文に対する HMAC-SHA256 を固定長で比較する。URL が有効なら署名検証より先に T3 に入力が届き、実行履歴に残り得る。履歴へのアクセス権も絞る。署名が正しくても PR の内容は信頼せず、[GitHub 取得処理](../review-lab/github.mjs) がリポジトリと作成者を再確認する。詳細は GitHub の[配信の検証](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)と[運用上の推奨事項](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)を参照。
+追加 push も追う場合だけ、GitHub の Pull requests イベントを T3 の `github` 用 URL に JSON で配信する。署名用の共有鍵は GitHub の Secret と macOS Keychain の汎用パスワード（サービス名 `pr-review-lab.github-webhook`）に置く。生の本文の [HMAC-SHA256](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) を検証し、opened、reopened、synchronize、ready_for_review に絞る。署名確認は T3 がリクエストを受け取った後なので履歴へのアクセスも制限する。
 
-## 履歴の読み方と再開
+## 調査した実装
 
-`t3 workflow show <id>` で失敗した処理を確認する。`verify` なら Keychain の登録とアクセス権、`generate` なら対象 PR の適格性、認証、既存の生成物を確認する。必要に応じて子の実行 ID に対し `t3 workflow resume <id>` を実行する。対象外なら `t3 workflow cancel <id>` で終了する。署名不一致などで除外した実行は `t3 workflow list --status skipped` で調べる。
+デスクトップ Beta 0.1.17 の同梱 API と [同版のソース](https://github.com/pingdotgg/t3code/tree/v0.1.17/apps/server/src/workflows) を照合した。CLI は 0.1.16。次の仕様は Labs の変更時に再確認する。
 
-[Scheduled Tasks の On webhook](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md) は、受信時にプロンプトを送る別機能。署名設定、条件フィルター、一定時間内の配信を 1 件にまとめる機能がある。今回の Workflow では登録を追加する必要はない。Scheduled Tasks の設定が Workflow にも適用されるとは仮定しない。
+- [WorkflowRuntime.ts](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/WorkflowRuntime.ts#L168-L219) は API をグローバルに渡し、モジュール直下で登録した定義を収集する。[テスト](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/WorkflowRuntime.test.ts) は読み込み失敗と再読み込みも扱う。
+- [WorkflowEngine.ts](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/WorkflowEngine.ts#L583-L642) は作成日時で新規 PR を判定する。[同ファイルの配信処理](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/WorkflowEngine.ts#L716-L779) は秘密のパスを検証し、配信 ID で重複を抑え、新規実行をフックごとに毎分 60 件に制限する。Scheduled Tasks は別機能。
+- [WorkflowAgentThreads.ts](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/WorkflowAgentThreads.ts#L217-L252) がモデルを選び、[workflowAgent.ts](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/workflowAgent.ts) が出力を検査する。[公開 API](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/api.ts) と [forgeApi.ts](https://github.com/pingdotgg/t3code/blob/v0.1.17/apps/server/src/workflows/forgeApi.ts) に Artifact の書き込み操作はない。
 
-`node --test review-lab/workflow.test.mjs` で署名改変、対象外のイベントとリポジトリ、不正な引数、正常な 3 経路を検査できる。テストでは T3 と外部コマンドを代替している。実際の Webhook 到達性や Keychain の許可は適用後に確認する。
+`node --test review-lab/*.test.mjs` は T3 と外部処理を代替した回帰テスト。実際の受信と投稿の確認には [Workflows](https://t3.codes/docs/workflows) の実行履歴と GitHub の Artifacts を使う。

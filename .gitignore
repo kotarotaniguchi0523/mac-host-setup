@@ -3,3 +3,4 @@
 # nix build outputs
 result
 result-*
+/review-lab/node_modules/
