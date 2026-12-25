@@ -814,10 +814,24 @@ jobs:
           # timestamps or colour codes. Fetched with curl: newer gh refuses to print a
           # response that holds terminal escape sequences, and job logs always do.
           # curl drops the Authorization header on the redirect to blob storage.
+          #
+          # GitHub has already masked secrets in the log as `***`, but gh-aw v1.4.8's
+          # durable session screening still reads some masks as credentials and then
+          # refuses to save the session, so the run fails after the agent is done
+          # (12/20, 12/21). `AUTHORIZATION: basic ***` at the end of a line (printed by
+          # checkout and create-pull-request) is stored as `***\n` in the session JSON,
+          # which is not the bare marker it skips, and in `https://x-access-token:***@`
+          # it checks the whole userinfo. So those masks are written as `[REDACTED]`:
+          # its value pattern stops at `[`, so nothing is left to check. Only a `***`
+          # followed by a character where it ends a value is replaced, and in URLs only
+          # for fixed token users, so `***abc`, `***:abc`, other user names and any
+          # unmasked value still reach it.
           job_log() {
             curl -fsSL --retry 2 -H @<(printf 'Authorization: Bearer %s\n' "$GH_TOKEN") \
               "https://api.github.com/repos/$1/actions/jobs/$2/logs" |
-              sed -E 's/^\xEF\xBB\xBF//; s/^[0-9T:.-]+Z //; s/\x1b\[[0-9;]*m//g' |
+              sed -E 's/^\xEF\xBB\xBF//; s/^[0-9T:.-]+Z //; s/\x1b\[[0-9;]*m//g
+                s#((authorization:[[:space:]]*(basic|bearer)|bearer)[[:space:]]+)\*\*\*([][[:space:],;"'\''{}]|$)#\1[REDACTED]\4#gI
+                s#(https?://(x-access-token|oauth2|git)?:)\*\*\*@#\1[REDACTED]@#gI' |
               awk '{ line[NR] = $0 } /##\[error\]/ && !first { first = NR }
                 END {
                   from = first ? first - 150 : NR - 300; if (from < 1) from = 1

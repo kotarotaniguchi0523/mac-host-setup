@@ -24,7 +24,7 @@ dependencies:
     # Artifact Share CLI skill (sharing / previewing generated artifacts)
     - artifactshare/artifactshare/packages/cli/skills/artifactshare#e74d2d247e96897c2571d6e9f288e7b6658a47e4 # cli-v0.24.1
     # Japanese proofreading (rewrite AI-generated Japanese into natural Japanese)
-    - nanaism/yomiyasu/skills/yomiyasu#f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b # v3.5.1
+    - nanaism/yomiyasu/skills/yomiyasu#d0cb703cbca12320bbd800bd7a3ec3fd35a03288 # v3.6.0
     # Official Nushell skills (nushell org / nu_scripts)
     # No tags upstream, so this stays on a branch: APM updates it (`apm update`, or the
     # scheduled relock that re-resolves `main`). Renovate does not touch branch refs.
@@ -40,8 +40,8 @@ dependencies:
     # under guides/, so agents read them from the deployed Skill instead of running npx.
     - GoogleChrome/modern-web-guidance/skills/modern-web-guidance#f86bda736bdb4cf7391e097b74adb0c2c8b700d0 # v1.0.5
     # Official Waza skills (Skill evaluation CLI operation / interaction)
-    - microsoft/waza/skills/waza#c63dc2efcc545063297347a1e1e3052a6f878337 # v0.42.5
-    - microsoft/waza/skills/waza-interactive#c63dc2efcc545063297347a1e1e3052a6f878337 # v0.42.5
+    - microsoft/waza/skills/waza#a9df9c4826084270c78eda0a7ba97b22ed38fb16 # v0.42.6
+    - microsoft/waza/skills/waza-interactive#a9df9c4826084270c78eda0a7ba97b22ed38fb16 # v0.42.6
 
 devDependencies:
   apm: []
