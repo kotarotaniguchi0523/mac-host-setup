@@ -20,21 +20,21 @@ url = "https://github.com/k1LoW/mo/releases/download/v1.8.2/mo_v1.8.2_darwin_arm
 url_api = "https://api.github.com/repos/k1LoW/mo/releases/assets/759443937"
 
 [[tools."aqua:microsoft/tgrep"]]
-version = "1.3.1"
+version = "1.3.2"
 backend = "aqua:microsoft/tgrep"
-specifiers = ["1.3.1"]
+specifiers = ["1.3.2"]
 
 [tools."aqua:microsoft/tgrep"."platforms.linux-x64"]
-checksum = "sha256:c73c4447464d07b6a59c22cd4a1b4b5f6e586d456e5d6854ec2e09479fc01e49"
+checksum = "sha256:60fe3e1d7bfaff0f98507104174fb3adf422adef0644af67283c0b71cf5ad294"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038775"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648959"
 
 [tools."aqua:microsoft/tgrep"."platforms.macos-arm64"]
-checksum = "sha256:4af719721dd3cb4727296b1db05dea87cb4685e2f9c9cd3eb161dd15c84e929b"
+checksum = "sha256:7bcd31c0f3763ec9bd9c03c4ed3db001f28b5889e111fc574753f60f59d9a22b"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/881038779"
+url = "https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/tgrep/releases/assets/892648963"
 
 [[tools."github:h4ckf0r0day/obscura"]]
 version = "0.2.9"
@@ -82,20 +82,20 @@ url = "https://github.com/init-co-jp/diff-tour/releases/download/v0.7.0/diff-tou
 url_api = "https://api.github.com/repos/init-co-jp/diff-tour/releases/assets/761645754"
 
 [[tools."github:microsoft/waza"]]
-version = "0.42.5"
+version = "0.42.6"
 backend = "github:microsoft/waza"
-specifiers = ["v0.42.5"]
+specifiers = ["v0.42.6"]
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784935"
+checksum = "sha256:fd64dfc85b4b199fd034b6a53a1846c2b1e08784ed2b767e576529ea92f19451"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400367"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:05e304ebcb5d345c4734f806ab0b6aac23103df334d410ca38140abd6703d401"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784741"
+checksum = "sha256:41f13b0231066febd030ca38068bce2ab84b6ad99db5463e9fa1fb2d8677cb60"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400284"
 provenance = "github-attestations"
 
 [[tools."github:yusukebe/ax"]]
@@ -144,10 +144,10 @@ backend = "npm:secretlint"
 specifiers = ["14.1.0"]
 
 [[tools."npm:t3"]]
-version = "0.1.16"
-aube = { path = "locks/npm-t3/0.1.16", digest = "sha256:0ed1101dacea9893c5f0beebb2c7a62460836875a0b63b29c4c11de47a816272" }
+version = "0.1.17"
+aube = { path = "locks/npm-t3/0.1.17", digest = "sha256:91e97883f85a13b127f98cc90955acf6672ae8c77c7d5263a3516c1578810c1a" }
 backend = "npm:t3"
-specifiers = ["0.1.16"]
+specifiers = ["0.1.17"]
 
 [[tools."npm:textlint"]]
 version = "16.2.0"
@@ -167,18 +167,18 @@ signer = "sigstore-oidc:https://github.com/kotarotaniguchi0523/sbxray/.github/wo
 repository_ids = { repository = "1465001786" }
 
 [[tools.pnpm]]
-version = "12.29.0"
+version = "12.30.0"
 backend = "aqua:pnpm/pnpm"
-specifiers = ["12.29.0"]
+specifiers = ["12.30.0"]
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:a53b536f534d100d1b1d7e7409495910bd52b2014a73156ae1dd463db8b61eaf"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795063"
+checksum = "sha256:b94dadf5b03e734cf77340d2b30fdfeca787ecd3f98aa9841582d76c57d00cf5"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.30.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/892878982"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-arm64"]
-checksum = "sha256:4718bb2908ac21ceab16abc4d9d075d9ef4c4998982e95b334846f9386381a52"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795071"
+checksum = "sha256:d04353b41e238f9dc52aec55e45cb56514a556075ec3e91aeabeea3a433cf307"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.30.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/892878948"
 provenance = "github-attestations"
