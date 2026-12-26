@@ -1,7 +1,7 @@
 # Dev tools scoped to this repository (separate from the global config mise/mise.toml).
 # Setup: mise trust . && mise install --locked && hk install
 [tools]
-hk          = "2.17.0"   # git hooks (hk.pkl)
+hk          = "2.18.0"   # git hooks (hk.pkl)
 betterleaks = "v1.10.1"   # secret scan (self-contained binary)
 shellcheck  = "0.12.0"  # tools/*.sh
 "github:jdx/jactionlint" = "v2.7.2"  # GitHub Actions lint
