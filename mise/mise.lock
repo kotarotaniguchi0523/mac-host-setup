@@ -82,20 +82,20 @@ url = "https://github.com/init-co-jp/diff-tour/releases/download/v0.7.0/diff-tou
 url_api = "https://api.github.com/repos/init-co-jp/diff-tour/releases/assets/761645754"
 
 [[tools."github:microsoft/waza"]]
-version = "0.42.6"
+version = "0.42.9"
 backend = "github:microsoft/waza"
-specifiers = ["v0.42.6"]
+specifiers = ["v0.42.9"]
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:fd64dfc85b4b199fd034b6a53a1846c2b1e08784ed2b767e576529ea92f19451"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400367"
+checksum = "sha256:e632e78186c0df221d7da49cffe993ebf89250d93ee65ba6661542c12fc5c737"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.9/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/908642707"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:41f13b0231066febd030ca38068bce2ab84b6ad99db5463e9fa1fb2d8677cb60"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.6/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/898400284"
+checksum = "sha256:9a7e23623069e64a1fbb84cbd4a0610d2d146a40ae9ca21561e1bac700482d1f"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.9/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/908642645"
 provenance = "github-attestations"
 
 [[tools."github:yusukebe/ax"]]
@@ -150,10 +150,10 @@ backend = "npm:t3"
 specifiers = ["0.1.17"]
 
 [[tools."npm:textlint"]]
-version = "16.2.0"
-aube = { path = "locks/npm-textlint/16.2.0", digest = "sha256:a8c39de95e9e270980f5def9197b2bf0752f4eab5acd07b77e930959ce59127e" }
+version = "16.2.1"
+aube = { path = "locks/npm-textlint/16.2.1", digest = "sha256:e21da9a83af864aa4afe2aa924f6f029c2c8d23ff09243c129169642e5fc2cf2" }
 backend = "npm:textlint"
-specifiers = ["16.2.0"]
+specifiers = ["16.2.1"]
 
 [[tools."packslip:github.com/kotarotaniguchi0523/sbxray"]]
 version = "0.3.1"
