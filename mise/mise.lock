@@ -150,10 +150,10 @@ backend = "npm:t3"
 specifiers = ["0.1.17"]
 
 [[tools."npm:textlint"]]
-version = "16.2.0"
-aube = { path = "locks/npm-textlint/16.2.0", digest = "sha256:a8c39de95e9e270980f5def9197b2bf0752f4eab5acd07b77e930959ce59127e" }
+version = "16.2.6"
+aube = { path = "locks/npm-textlint/16.2.6", digest = "sha256:d12e26694bce0e8d2a7bc5f8ffe4f062716a3a0ad5c2dd22f04c31a61f0ce327" }
 backend = "npm:textlint"
-specifiers = ["16.2.0"]
+specifiers = ["16.2.6"]
 
 [[tools."packslip:github.com/kotarotaniguchi0523/sbxray"]]
 version = "0.3.1"
